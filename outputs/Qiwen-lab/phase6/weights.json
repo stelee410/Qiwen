@@ -1,0 +1,23 @@
+{
+  "revision": "1e20fd8d42056f870933bf98ca6211024744f7ec",
+  "verified": {
+    "chat_template.jinja": "a585dec894e63da457d9440ec6aa7caa16d20860",
+    "config.json": "cc501b9825be599fdf3b2fb22ab536ab515bb81a",
+    "generation_config.json": "5ff346d6f85d566dd3e77105e91ce8dcfef766f0",
+    "model-00001-of-00004.safetensors": "0952c2fd5ec5f6163a045003eb0e60465290ac0ebedbe2cecde35dd95abed345",
+    "model-00002-of-00004.safetensors": "ddf163fcbaa7fc1ff2e93ee2e3306b1c31c4fe3c7dd46990cd2737d0cc30197f",
+    "model-00003-of-00004.safetensors": "5e7d8deca9240eec828c9a451fbd8a95389a7cc18494f400c330d0717c41f6e1",
+    "model-00004-of-00004.safetensors": "b540bac1ef081d7011e32428e0c2da77f00699db2f4f1508da73ee3b8de40551",
+    "model.safetensors.index.json": "81a5583c70e7e1e9e0e4741a83bc875b6cfd0ba2",
+    "preprocessor_config.json": "2ea84a437d448ff71b08df68fdd949d5cc4ebb64",
+    "processor_config.json": "7ad6acdf4203f22b7b990e36ccc3a1fe38563d5e",
+    "tokenizer.json": "87a7830d63fcf43bf241c3c5242e96e62dd3fdc29224ca26fed8ea333db72de4",
+    "tokenizer_config.json": "a068e2468cff426a9b105006e74e044030a6faf4",
+    "video_preprocessor_config.json": "3ba673a5ad7d4d13f54155ecd38b2a94a6dac8fe",
+    "vocab.json": "0aa0ce0658d60ac4a5d609f4eadb0e8e43514176"
+  },
+  "pack_sha256": "e185575535d3ff3f2aa4c46465f45158576bc4aab2d14ad931be3ede444206b7",
+  "expert_bytes": 1769472,
+  "pack_bytes": 18119393280,
+  "text_bytes": 19498262656
+}

@@ -1,0 +1,15 @@
+verified chat_template.jinja
+verified config.json
+verified generation_config.json
+verified model-00001-of-00004.safetensors
+verified model-00002-of-00004.safetensors
+verified model-00003-of-00004.safetensors
+verified model-00004-of-00004.safetensors
+verified model.safetensors.index.json
+verified preprocessor_config.json
+verified processor_config.json
+verified tokenizer.json
+verified tokenizer_config.json
+verified video_preprocessor_config.json
+verified vocab.json
+Verified expert pack e185575535d3ff3f2aa4c46465f45158576bc4aab2d14ad931be3ede444206b7

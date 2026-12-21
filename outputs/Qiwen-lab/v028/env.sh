@@ -1,0 +1,4 @@
+export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$PWD/../phase2:$PWD/../phase3:$PWD/.."
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+py="$PWD/../../../work/follow/.venv/bin/python"

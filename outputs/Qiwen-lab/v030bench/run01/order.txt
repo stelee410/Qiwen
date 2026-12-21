@@ -1,0 +1,2 @@
+resident uniform layer native native12 native2 layer2 uniform2 staged staged2 wired2
+wired native12r

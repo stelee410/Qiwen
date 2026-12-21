@@ -1,0 +1,781 @@
+{
+  "hardware": {
+    "device": {
+      "device_name": "Apple M5 Max",
+      "max_recommended_working_set_size": 115448725504,
+      "memory_size": 137438953472,
+      "architecture": "applegpu_g17s",
+      "max_buffer_length": 86586540032,
+      "resource_limit": 499000
+    },
+    "os": "26.7.3",
+    "backend": "Device(gpu, 0)",
+    "versions": {
+      "mlx": "0.32.5",
+      "mlx-lm": "0.32.2",
+      "numpy": "2.5.5",
+      "transformers": "5.27.1"
+    },
+    "revision": "1e20fd8d42056f870933bf98ca6211024744f7ec"
+  },
+  "arms": {
+    "resident": {
+      "arm": "resident",
+      "budget": 0,
+      "rounds": 1,
+      "peak_gib": 18.975569412112236,
+      "tps": 122.89109158916678,
+      "tps_full": 122.89109158916678,
+      "tps_repeat": null,
+      "p95_ms": 8.703666971996427,
+      "steps": 381,
+      "pp512_s": 1.47506979200989,
+      "short_s": 0.07207829155959189,
+      "arc_s": 0.19575242298888043,
+      "arc_correct": 19,
+      "read_mib": 0.0,
+      "disk_mib": 0.0,
+      "hit": null,
+      "wait_ms": 0.0,
+      "prefill_gib": 0.0,
+      "full_match": 404,
+      "match": 404,
+      "total": 404,
+      "no_swap_growth": true,
+      "valid": true,
+      "gain": null,
+      "pass": null
+    },
+    "uniform": {
+      "arm": "uniform",
+      "budget": 8,
+      "rounds": 2,
+      "peak_gib": 7.731344513595104,
+      "tps": 17.94038264076156,
+      "tps_full": 18.85624543567871,
+      "tps_repeat": 17.109367111429922,
+      "p95_ms": 79.43705838406457,
+      "steps": 762,
+      "pp512_s": 6.8957896248903126,
+      "short_s": 0.7094096982036717,
+      "arc_s": 1.3616366998758167,
+      "arc_correct": 19,
+      "read_mib": 78.30708661417323,
+      "disk_mib": 78.30708661417323,
+      "hit": 0.85498687664042,
+      "wait_ms": 13.716535926295391,
+      "prefill_gib": 218.97454833984375,
+      "full_match": 404,
+      "match": 788,
+      "total": 788,
+      "no_swap_growth": true,
+      "valid": true,
+      "gain": 0.0,
+      "pass": null
+    },
+    "layer": {
+      "arm": "layer",
+      "budget": 8,
+      "rounds": 2,
+      "peak_gib": 7.731863379478455,
+      "tps": 17.760460282979402,
+      "tps_full": 19.30496171609683,
+      "tps_repeat": 16.444788212021518,
+      "p95_ms": 75.30288774287327,
+      "steps": 762,
+      "pp512_s": 7.3810129795456305,
+      "short_s": 0.7540950835100375,
+      "arc_s": 1.3648801895906217,
+      "arc_correct": 19,
+      "read_mib": 70.87942913385827,
+      "disk_mib": 70.87942913385827,
+      "hit": 0.8687417979002625,
+      "wait_ms": 13.447696227565642,
+      "prefill_gib": 220.80047607421875,
+      "full_match": 404,
+      "match": 788,
+      "total": 788,
+      "no_swap_growth": true,
+      "valid": true,
+      "gain": -0.010028903027595626,
+      "pass": false
+    },
+    "native": {
+      "arm": "native",
+      "budget": 8,
+      "rounds": 2,
+      "peak_gib": 7.730703644454479,
+      "tps": 18.495928346764984,
+      "tps_full": 17.957374038749567,
+      "tps_repeat": 19.067784651949612,
+      "p95_ms": 75.04422703059389,
+      "steps": 762,
+      "pp512_s": 7.023458000039682,
+      "short_s": 0.6695929060224444,
+      "arc_s": 1.387686860433314,
+      "arc_correct": 19,
+      "read_mib": 70.87942913385827,
+      "disk_mib": 70.87942913385827,
+      "hit": 0.8687417979002625,
+      "wait_ms": 13.412210730971134,
+      "prefill_gib": 220.80047607421875,
+      "full_match": 404,
+      "match": 788,
+      "total": 788,
+      "no_swap_growth": true,
+      "valid": true,
+      "gain": 0.030966212768572365,
+      "pass": false
+    },
+    "native12": {
+      "arm": "native12",
+      "budget": 12,
+      "rounds": 2,
+      "peak_gib": 11.691781334578991,
+      "tps": 28.477725340393743,
+      "tps_full": 29.491499191027415,
+      "tps_repeat": 27.531332458212642,
+      "p95_ms": 52.45562942000105,
+      "steps": 762,
+      "pp512_s": 4.812442415975966,
+      "short_s": 0.4668138851993717,
+      "arc_s": 0.9814305521664209,
+      "arc_correct": 19,
+      "read_mib": 26.211614173228348,
+      "disk_mib": 26.211614173228348,
+      "hit": 0.9514599737532808,
+      "wait_ms": 5.3216410892388355,
+      "prefill_gib": 84.91058349609375,
+      "full_match": 404,
+      "match": 788,
+      "total": 788,
+      "no_swap_growth": true,
+      "valid": true,
+      "gain": null,
+      "pass": null
+    },
+    "staged": {
+      "arm": "staged",
+      "budget": 8,
+      "rounds": 2,
+      "peak_gib": 7.742773346602917,
+      "tps": 18.635714669126795,
+      "tps_full": 18.237215055802594,
+      "tps_repeat": 19.052018472705797,
+      "p95_ms": 79.14542495273051,
+      "steps": 762,
+      "pp512_s": 6.930792646599002,
+      "short_s": 0.6852624897728674,
+      "arc_s": 1.3508824209566228,
+      "arc_correct": 19,
+      "read_mib": 70.87942913385827,
+      "disk_mib": 70.87942913385827,
+      "hit": 0.8687417979002625,
+      "wait_ms": 13.202378446194325,
+      "prefill_gib": 220.80047607421875,
+      "full_match": 404,
+      "match": 788,
+      "total": 788,
+      "no_swap_growth": true,
+      "valid": true,
+      "gain": 0.038757926310077906,
+      "pass": false
+    },
+    "wired": {
+      "arm": "wired",
+      "budget": 8,
+      "rounds": 2,
+      "peak_gib": 7.729818589985371,
+      "tps": 19.283859062213544,
+      "tps_full": 20.148945869349674,
+      "tps_repeat": 18.489998487129334,
+      "p95_ms": 72.26049796445294,
+      "steps": 762,
+      "pp512_s": 6.8615803744178265,
+      "short_s": 0.6758653541910462,
+      "arc_s": 1.3516929207951762,
+      "arc_correct": 19,
+      "read_mib": 70.87942913385827,
+      "disk_mib": 70.87942913385827,
+      "hit": 0.8687417979002625,
+      "wait_ms": 12.299534531496066,
+      "prefill_gib": 220.80047607421875,
+      "full_match": 404,
+      "match": 788,
+      "total": 788,
+      "no_swap_growth": true,
+      "valid": true,
+      "gain": 0.07488560575065617,
+      "pass": false
+    }
+  },
+  "core": {
+    "1": {
+      "CPU_ONLY": {
+        "ops": [
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.conv",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice"
+            ]
+          }
+        ],
+        "us_median": 59.292,
+        "us_p95": 81.58934999999997,
+        "agree": 105,
+        "n": 128
+      },
+      "CPU_AND_NE": {
+        "ops": [
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.conv",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          }
+        ],
+        "us_median": 58.208,
+        "us_p95": 81.90794999999996,
+        "agree": 105,
+        "n": 128
+      },
+      "ALL": {
+        "ops": [
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLGPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.conv",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLGPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLGPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          }
+        ],
+        "us_median": 58.375,
+        "us_p95": 81.65439999999991,
+        "agree": 105,
+        "n": 128
+      }
+    },
+    "8": {
+      "CPU_ONLY": {
+        "ops": [
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.conv",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice"
+            ]
+          }
+        ],
+        "us_median": 72.75,
+        "us_p95": 87.92059999999998,
+        "agree": 105,
+        "n": 128
+      },
+      "CPU_AND_NE": {
+        "ops": [
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.conv",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          }
+        ],
+        "us_median": 73.9375,
+        "us_p95": 87.07545,
+        "agree": 105,
+        "n": 128
+      },
+      "ALL": {
+        "ops": [
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLGPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.conv",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLGPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          },
+          {
+            "op": "ios18.cast",
+            "preferred": "MLCPUComputeDevice",
+            "supported": [
+              "MLCPUComputeDevice",
+              "MLGPUComputeDevice",
+              "MLNeuralEngineComputeDevice"
+            ]
+          }
+        ],
+        "us_median": 72.7915,
+        "us_p95": 81.3124,
+        "agree": 105,
+        "n": 128
+      }
+    }
+  },
+  "shared": {
+    "1": {
+      "mlx": {
+        "median_us": 180.52100000000002,
+        "p95_us": 254.14819999999986,
+        "calls": 384
+      },
+      "CPU_ONLY": {
+        "median_us": 192.583,
+        "p95_us": 209.17499999999998,
+        "calls": 384,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.0074646957218647,
+        "max_abs": 0.0078125
+      },
+      "CPU_AND_NE": {
+        "median_us": 194.6875,
+        "p95_us": 208.08749999999998,
+        "calls": 384,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.0074646957218647,
+        "max_abs": 0.0078125
+      },
+      "ALL": {
+        "median_us": 192.833,
+        "p95_us": 202.834,
+        "calls": 384,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.0074646957218647,
+        "max_abs": 0.0078125
+      }
+    },
+    "8": {
+      "mlx": {
+        "median_us": 175.14600000000002,
+        "p95_us": 208.82895,
+        "calls": 48
+      },
+      "CPU_ONLY": {
+        "median_us": 207.08350000000002,
+        "p95_us": 216.91655,
+        "calls": 48,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.007573646958917379,
+        "max_abs": 0.0078125
+      },
+      "CPU_AND_NE": {
+        "median_us": 206.542,
+        "p95_us": 219.192,
+        "calls": 48,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.007573646958917379,
+        "max_abs": 0.0078125
+      },
+      "ALL": {
+        "median_us": 209.91649999999998,
+        "p95_us": 216.5102,
+        "calls": 48,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.007573646958917379,
+        "max_abs": 0.0078125
+      }
+    },
+    "128": {
+      "mlx": {
+        "median_us": 199.20850000000002,
+        "p95_us": 242.7521,
+        "calls": 40
+      },
+      "CPU_ONLY": {
+        "median_us": 260.0,
+        "p95_us": 308.65595,
+        "calls": 40,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLCPUComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLCPUComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.007588727865368128,
+        "max_abs": 0.0087890625
+      },
+      "CPU_AND_NE": {
+        "median_us": 192.66649999999998,
+        "p95_us": 210.70865,
+        "calls": 40,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLNeuralEngineComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.01729123294353485,
+        "max_abs": 0.017578125
+      },
+      "ALL": {
+        "median_us": 193.938,
+        "p95_us": 211.99374999999995,
+        "calls": 40,
+        "ops": [
+          [
+            "ios18.cast",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.silu",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.mul",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.conv",
+            "MLNeuralEngineComputeDevice"
+          ],
+          [
+            "ios18.cast",
+            "MLNeuralEngineComputeDevice"
+          ]
+        ],
+        "rel_l2": 0.01729123294353485,
+        "max_abs": 0.017578125
+      }
+    }
+  },
+  "order": [
+    "resident",
+    "uniform",
+    "layer",
+    "native",
+    "native12",
+    "native2",
+    "layer2",
+    "uniform2",
+    "staged",
+    "staged2",
+    "wired2",
+    "wired",
+    "native12r"
+  ]
+}

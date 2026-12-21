@@ -1,0 +1,15 @@
+resident 23 inputs and decoded answers verified
+uniform 23 inputs and decoded answers verified
+layer 23 inputs and decoded answers verified
+native 23 inputs and decoded answers verified
+native12 23 inputs and decoded answers verified
+native2 3 inputs and decoded answers verified
+layer2 3 inputs and decoded answers verified
+uniform2 3 inputs and decoded answers verified
+staged 23 inputs and decoded answers verified
+staged2 3 inputs and decoded answers verified
+wired2 3 inputs and decoded answers verified
+wired 23 inputs and decoded answers verified
+native12r 3 inputs and decoded answers verified
+pp512 start: '<|im_start|>user\n请阅读这份虚构仓储记录，按编号逐行复述，并解释每记录000号，蓝色物品入库三件，红色物品出库两件。\n记录001号，蓝色'
+pp512 end: '蓝色物品入库三件，红色物品出库两件。\n记录026号，蓝色物品入库三件，笔记录。<|im_end|>\n<|im_start|>assistant\n<think>\n\n</think>\n\n'

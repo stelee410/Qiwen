@@ -1,0 +1,15 @@
+*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#123b34;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,92%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid #bacac3}
+a{color:#116957;text-underline-offset:4px}h1{font-size:clamp(30px,4.5vw,56px);line-height:1.24;letter-spacing:-.035em;margin:12px 0}
+.tag{color:#18755e;font:600 12px ui-monospace,monospace;margin-top:48px}p{color:#4a635d;max-width:85ch}
+section{padding:clamp(16px,3vw,40px);background:#103d36;color:#f6f6ee;border-radius:18px;margin:28px 0}section p,section small{color:#c0d6ce}section p{margin:28px 0 0;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-bottom:1px solid #437167;padding-bottom:28px;margin-bottom:26px;align-items:center}
+strong{color:#c3ef8c;font:600 clamp(42px,6vw,74px)/1.12 -apple-system,sans-serif;letter-spacing:-.05em}h3{margin:0 0 6px;color:#c3ef8c;font-size:20px}
+.bar{display:grid;grid-template-columns:125px auto 60px 62px;gap:12px;align-items:center;padding:8px 0;text-align:right}.bar span{text-align:left}
+.rail,i{height:11px;background:#305851;border-radius:3px}i{display:block;background:#83b9aa}.top i{background:#c3ef8c}.top b{color:#c3ef8c}
+h2{margin:48px 0 8px;font-size:clamp(20px,2.35vw,27px);letter-spacing:-.025em}.scroll{overflow-x:auto}
+table{background:#fff;width:100%;font-size:13px;border-spacing:0;border:1px solid #dae4df;border-radius:12px;overflow:hidden}
+th,td{text-align:right;padding:12px 9px;white-space:nowrap;border-bottom:1px solid #e3ece6}th:first-child,td:first-child{text-align:left}th{background:#e1ede7}
+tr:hover,details[open]{background:#ecf3e9}details{padding:11px 14px;border-top:1px solid #d2ded5}summary{cursor:pointer;font-weight:500}
+details p,li{font-size:16px;color:#123b34}ul{padding-left:8px;list-style:none}footer{margin:30px 0 18px;justify-content:flex-start;flex-wrap:wrap;gap:12px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.bar{grid-template-columns:94px auto 42px 45px;gap:6px;font-size:13px}header,footer{font-size:13px}.tag{font-size:10px}}

@@ -1,0 +1,12 @@
+test_mlx (test_phase6.Tests.test_mlx) ... ok
+test_pin (test_phase6.Tests.test_pin) ... ok
+test_plan (test_native.Test.test_plan) ... ok
+test_route (test_native.Test.test_route) ... ok
+test_drift (test_report.Comparison.test_drift) ... ok
+test_swap (test_report.Comparison.test_swap) ... ok
+test_threshold (test_report.Comparison.test_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 7 tests in 0.141s
+
+OK

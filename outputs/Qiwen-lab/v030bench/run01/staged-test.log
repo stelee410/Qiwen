@@ -1,0 +1,7 @@
+test_plan (test_native.Test.test_plan) ... ok
+test_route (test_native.Test.test_route) ... ok
+
+----------------------------------------------------------------------
+Ran 2 tests in 0.094s
+
+OK

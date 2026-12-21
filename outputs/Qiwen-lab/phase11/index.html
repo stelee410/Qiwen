@@ -1,0 +1,139 @@
+<!doctype html>
+<html lang="zh-CN">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1" />
+    <title>栖问 · 学习实验室</title>
+    <link rel="icon" href="/lesson.svg" />
+    <link rel="stylesheet" href="/class.css" />
+    <script defer src="/class.js"></script>
+  </head>
+  <body>
+    <svg aria-hidden="true" class="defs" xmlns="http://www.w3.org/2000/svg">
+      <symbol id="bot" viewBox="0 0 40 40">
+        <rect width="40" height="40" rx="13" fill="#6053df" />
+        <path
+          d="M20 13Q13 13 12 7Q19 7 20 13M20 13Q20 5 28 5Q27 12 20 13"
+          fill="#a1f2c4"
+        />
+        <rect x="6" y="13" width="28" height="20" rx="9" fill="white" />
+        <path
+          d="M14 21v3m12-3v3"
+          stroke="#5144b6"
+          stroke-width="3.7"
+          stroke-linecap="round"
+        />
+        <path
+          d="M18 26q2 2 4 0"
+          fill="none"
+          stroke="#5144b6"
+          stroke-width="1.6"
+          stroke-linecap="round"
+        />
+      </symbol>
+      <symbol id="book" viewBox="0 0 24 24">
+        <path d="M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14" />
+      </symbol>
+      <symbol id="report" viewBox="0 0 24 24">
+        <path d="M3 3v18h18M8 16v-4m5 4V6m5 10V9" />
+      </symbol>
+      <symbol id="reset" viewBox="0 0 24 24">
+        <path d="M3 4v6h6M3 10a9 9 0 1 1 1 7" />
+      </symbol>
+      <symbol id="send" viewBox="0 0 24 24">
+        <path d="M5 11l7-7 7 7M12 4v16" />
+      </symbol>
+      <symbol id="next" viewBox="0 0 24 24">
+        <path d="M4 12h16m-7-7 7 7-7 7" />
+      </symbol>
+      <symbol id="chat" viewBox="0 0 24 24">
+        <path d="M21 11a9 8.5 0 0 1-13 8l-5 1 1-5A9 8.5 0 1 1 21 11Z" />
+        <path d="M8 11h.2m3.8 0h.2m3.8 0h.2" />
+      </symbol>
+      <symbol id="lab" viewBox="0 0 24 24">
+        <path d="M8 3h8m-6 0v6L4 19q-1 2 2 2h12q3 0 2-2L14 9V3M8 14h8" />
+      </symbol>
+      <symbol id="bulb" viewBox="0 0 24 24">
+        <path d="M9 17c0-4-4-4-4-9a7 7 0 1 1 14 0c0 5-4 5-4 9zM10 21h4" />
+      </symbol>
+      <symbol id="check" viewBox="0 0 24 24">
+        <path d="M5 12l5 5 9-10" />
+      </symbol>
+      <symbol id="close" viewBox="0 0 24 24">
+        <path d="M5 5l14 14M5 19 19 5" />
+      </symbol>
+    </svg>
+    <header>
+      <div class="bar">
+        <svg class="brand"><use href="#bot" /></svg>
+        <h1>栖问<span>学习实验室</span></h1>
+        <b class="version">v0.20</b>
+        <div class="space"></div>
+        <button id="status" data-do="model" title="本机模型与内存">
+          <i></i>Qwen3.5-35B-A3B <span>本地</span></button
+        ><button class="border" data-do="report">
+          <svg><use href="#report" /></svg>实验记录
+        </button>
+      </div>
+    </header>
+    <main>
+      <aside>
+        <div class="row">
+          <h2>
+            <svg><use href="#book" /></svg>学习教程
+          </h2>
+          <button class="mobile" data-do="fold">展开教程</button
+          ><span id="progress"></span>
+        </div>
+        <div id="guide"></div>
+      </aside>
+      <section>
+        <nav>
+          <div class="switch">
+            <button id="labMode" data-do="lab">
+              <svg><use href="#lab" /></svg>教学实验</button
+            ><button id="chatMode" data-do="chat">
+              <svg><use href="#chat" /></svg>问问千问
+            </button>
+          </div>
+          <button class="muted" data-do="reset">
+            <svg><use href="#reset" /></svg>重新开始
+          </button>
+        </nav>
+        <div id="feed" role="log" aria-label="对话内容"></div>
+        <div id="bottom">
+          <div id="quick"></div>
+          <form>
+            <textarea
+              id="input"
+              aria-label="输入消息"
+              rows="2"
+              maxlength="160"
+            ></textarea>
+            <div class="row">
+              <select aria-label="任务类型" id="task">
+                <option value="remind">提醒任务</option>
+                <option value="mail">发送邮件</option>
+                <option value="image">导出图片</option>
+                <option value="backup">文件备份</option></select
+              ><small id="keys">Enter 发送　Shift + Enter 换行</small
+              ><button type="submit" aria-label="发送" id="submit">
+                <svg><use href="#send" /></svg>
+              </button>
+            </div>
+          </form>
+          <footer>仅在本机推理 · 课堂只做判断，不执行实际操作</footer>
+        </div>
+      </section>
+    </main>
+    <dialog>
+      <div class="row">
+        <h2 id="title"></h2>
+        <button aria-label="关闭" data-do="close">
+          <svg><use href="#close" /></svg>
+        </button>
+      </div>
+      <div id="panel"></div>
+    </dialog>
+  </body>
+</html>

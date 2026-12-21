@@ -1,0 +1,10 @@
+export PYTHONDONTWRITEBYTECODE=1 HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1
+export PYTHONPATH="$PWD/../phase2:$PWD/../phase3:$PWD/.."
+export VECLIB_MAXIMUM_THREADS=1 OPENBLAS_NUM_THREADS=1
+py="$PWD/../../../work/follow/.venv/bin/python"
+export PYTHONPATH="$PWD/../v028:$PYTHONPATH"
+export PYTHONPATH="$PWD/../v029:$PYTHONPATH"
+export PYTHONPATH="$PWD/../v0292:$PYTHONPATH"
+export PYTHONPATH="$PWD/../v0293:$PYTHONPATH"
+sagpy="$PWD/../../../work/sag294/bin/python"
+export PYTHONPATH="$PWD/../v0294:$PYTHONPATH"

@@ -1,0 +1,252 @@
+<!doctype html>
+<html lang="zh-CN">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖问 v0.13 · 本地千问工作台</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#1b302e;background:#fff;font:14px/1.55 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;--ink:#196959;--soft:#e5f2ee;--grey:#697875;--line:#e2e9e6}button,textarea{font:inherit;color:inherit}button{background:transparent;border:0;cursor:pointer;padding:9px 12px;display:inline-flex;align-items:center;justify-content:center;gap:9px;border-radius:10px;transition:background .18s}button:hover{background:#eaf1ee}button:disabled{opacity:.4;cursor:default}svg{display:block;flex:none}h1,h2,h3,p{margin:0}h1{font-size:32px;letter-spacing:.01em;font-weight:600}h2{font-size:21px}h3{font-size:15px;font-weight:600}small,.sub{font-size:12px;color:var(--grey)}.flex,.row{display:flex;align-items:center;gap:8px}.row{justify-content:space-between}.primary{background:var(--ink);color:white}.primary:hover{background:#105648}.outline{border:1px solid var(--line)}.grow{flex:1;min-height:0;min-width:0}.wide{width:100%;justify-content:start}.hidden,[hidden]{display:none!important}
+#app{height:100dvh;display:flex}aside{width:238px;flex:none;background:#f5f8f6;border-right:1px solid #eaf0ec;display:flex;flex-direction:column;padding:23px 15px 14px}#brand{font-size:21px;letter-spacing:2px;font-weight:650;gap:10px;padding-left:7px;margin-bottom:30px}#brand small{letter-spacing:.08em;font:11px ui-monospace,monospace;color:#78908a}#new{background:white;border:1px solid #dbe5e0;box-shadow:0 2px 4px #34574507;color:var(--ink);font-weight:550;margin-bottom:18px;padding:11px 12px}#new:hover{background:#edf6f3}aside button{height:42px;flex:none;justify-content:start}aside .count{margin-left:auto;background:#e6eeea;color:#42665d;min-width:21px;font-size:12px;border-radius:6px}#history{overflow:auto}#history div{border-radius:9px;display:flex;align-items:center;margin:3px 0}#history button{font-size:13px;height:38px}#history span{overflow:hidden;white-space:nowrap;text-overflow:ellipsis}#history .trash{opacity:0;padding:7px}#history div:hover .trash,#history .trash:focus{opacity:1}#history div.active{background:#e3eeea;color:#145e51}#history div:hover{background:#eaf1ed}.eyebrow{font-size:12px;color:#748681;margin:31px 12px 9px}#device{border-top:1px solid #e0e9e4;padding:17px 10px 4px;font-size:13px;gap:12px;color:#46655e}main{flex:1;min-width:0;display:flex;flex-direction:column}header{height:72px;flex:none;padding:0 30px;gap:12px;font-size:14px}#status{color:#466a60;font-size:12px;background:#f5f9f7;border-radius:30px;padding:6px 13px}.dot{height:7px;width:7px;background:#38a67f;border-radius:50%}.dot.busy{animation:blink 1s infinite alternate;background:#cd8a30}@keyframes blink{to{opacity:.25}}
+#feed{overflow-y:auto;flex:1;min-height:0;scroll-behavior:auto}#transcript,#compose,.welcome{width:min(760px,calc(100% - 52px));margin:auto}#transcript{padding:20px 0}#feed.empty{display:flex;flex-direction:column;justify-content:center;overflow:auto}#feed.empty #transcript{display:none}.welcome{padding:0 0 7vh;text-align:center}#ribbon{width:218px;height:100px;margin:0 auto 16px}.welcome>p{font-size:14px;color:#74847f;margin:10px 0 34px}.welcome #compose{width:100%}#compose{padding:12px 0 16px}#box{border:1px solid #d8e3de;border-radius:21px;box-shadow:0 6px 26px #15382f0b,0 2px 5px #15382f05;background:#fff;padding:16px 16px 13px;text-align:left}#box:focus-within{border-color:#80b9a9}textarea{border:0;resize:none;outline:none;width:100%;padding:4px 6px;font-size:16px;display:block;background:transparent}textarea::placeholder{color:#92a09c}#input{height:64px;max-height:185px}#send{width:38px;height:38px;border-radius:13px;padding:0}#send:disabled{opacity:.65}.mode{border-radius:10px;background:#f4f7f5;padding:3px;font-size:13px}.mode button{padding:5px 10px;color:#687a74;border-radius:8px;gap:6px}.mode button.on{background:white;box-shadow:0 1px 4px #173e3314;color:var(--ink);font-weight:550}.hint{font-size:12px;color:#81918b;text-align:center;margin-top:12px}.examples{display:grid;grid-template-columns:repeat(3,1fr);gap:12px;margin-top:12px}.examples button{border:1px solid #e3ebe7;align-items:flex-start;flex-direction:column;gap:6px;text-align:left;padding:15px 16px;border-radius:14px;font-size:13px}.examples svg{color:#19846d;margin-bottom:6px}.examples button:nth-child(2) svg{color:#6178b4}.examples button:nth-child(3) svg{color:#b08037}
+.bubble{padding:12px 18px;background:#edf5f1;max-width:85%;width:fit-content;border-radius:16px 16px 4px 16px;margin:0 0 26px auto}.text,.bubble{font-size:16px;line-height:1.8;white-space:pre-wrap;overflow-wrap:anywhere}.text{margin:8px 0 12px}.meta{display:flex;flex-wrap:wrap;align-items:center;gap:10px;color:#758681;font-size:12px;margin:6px 0 34px}.meta button{padding:4px 7px;font-size:12px}.tag{font-size:12px;padding:3px 8px;border-radius:7px;background:#edf5f1;color:#216853}.warn{color:#a25c30;background:#fff4e5}dialog{border:0;border-radius:22px;box-shadow:0 22px 80px #12392e24;color:inherit;padding:24px;width:min(580px,94vw);max-height:86dvh}dialog::backdrop{background:#1c302c45;backdrop-filter:blur(3px)}dialog p{color:var(--grey);font-size:13px;margin:8px 0 19px}dialog textarea{margin:10px 0;border:1px solid #cddcd7;border-radius:12px;padding:12px;font-size:14px}dialog textarea:focus{border-color:#609d90}.item{border-top:1px solid var(--line);margin-top:15px;padding-top:16px;overflow-wrap:anywhere}.item .text{font-size:14px}.item button{font-size:13px;padding:6px 9px}.item h3{margin-bottom:5px}.item summary{cursor:pointer;color:var(--ink);padding:6px 0}progress{width:100%;height:6px;accent-color:var(--ink);margin:8px 0}.blank{padding:26px 0;text-align:center;color:#82928d}.toast{position:fixed;bottom:32px;left:50%;transform:translateX(-50%);background:#173b33;color:white;padding:10px 18px;border-radius:10px;z-index:6}#toggle{display:none}
+@media(max-width:850px){aside{position:fixed;z-index:4;height:100%;left:-260px;transition:left .2s}aside.open{left:0;box-shadow:10px 0 70px #1232}#toggle{display:flex}header{padding:0 12px;height:60px}.welcome{padding-bottom:0}#ribbon{height:80px}.examples small{display:none}.examples button{padding:10px;align-items:center;font-size:12px}.examples{gap:7px}h1{font-size:25px}#transcript,#compose,.welcome{width:calc(100% - 28px)}.welcome>p{font-size:13px;margin-bottom:15px}.hint{font-size:11px}.examples svg{margin:0}.mode button{padding:5px 7px}#history .trash{opacity:1}#status{padding:6px 9px}}
+@media(max-height:650px){#ribbon,.examples{display:none}.welcome{padding-bottom:0}}
+#memPanel{font-size:13px}#memPanel button{font-size:13px;flex-shrink:0}#memPanel select,#filter{font:inherit;min-width:0;border:1px solid var(--line);background:white;padding:9px;color:inherit;border-radius:9px}#filter{flex:1}.filterrow{margin:16px 0 10px}#auto{accent-color:var(--ink)}#workload{display:block;margin:10px 0}#similar{margin:8px 0;overflow-wrap:anywhere}#similar .row{margin:9px 0}#items .item{white-space:normal}#mc.review{background:#ffebc5;color:#815b1a}#err{margin:12px 0 0;color:var(--ink)}#panel:has(#memPanel:not([hidden])){width:min(625px,95vw)}@media(max-width:470px){#panel{padding:14px}#memPanel button{padding:7px;font-size:12px}#memPanel .flex{gap:3px}}
+</style>
+<div id="app">
+<aside>
+<div id="brand" class="flex"><svg width="32" height="32" viewBox="0 0 32 32"><rect width="32" height="32" rx="10" fill="#196959"/><path d="M5 17Q11 4 17 16T27 14M5 21Q11 8 17 20T27 18M5 13Q11 0 17 12T27 10" stroke="white" stroke-width="1.5" fill="none"/></svg>栖问 <small>v0.13</small></div>
+<button id="new" data-op="new"><i data-i="plus"></i>新对话</button>
+<button data-op="jobs"><i data-i="layers"></i>后台思考<span id="jc" class="count">0</span></button>
+<button data-op="mem"><i data-i="book"></i>长期记忆<span id="mc" class="count">0</span></button>
+<button data-op="tools"><i data-i="tool"></i>工具经验</button>
+<div class="eyebrow">最近对话</div><div class="grow" id="history"></div>
+<div id="device" class="flex"><i data-i="chip"></i><div>本机推理<br><small id="provider">Ollama · 8K 上下文</small></div></div>
+</aside>
+<main>
+<header class="row"><div class="flex"><button id="toggle" data-op="toggle" aria-label="侧栏"><i data-i="menu"></i></button><b id="model">Qwen</b></div><button id="status" data-op="jobs"><span class="dot"></span><span id="stat">连接中</span></button></header>
+<div id="feed" class="empty">
+<div class="welcome" id="home"><svg id="ribbon" viewBox="0 0 220 100" aria-hidden="true"></svg>
+<h1>今天想聊点什么？</h1><p>可以直接提问，也可以把复杂问题交给后台慢慢想。</p>
+<div id="landing"></div>
+<div class="examples">
+<button data-op="example"><i data-i="tool"></i><strong>试试工具调用</strong><small>用计算器核对一道算式</small></button>
+<button data-op="mem"><i data-i="book"></i><strong>记住一条偏好</strong><small>下次对话也能找到它</small></button>
+<button data-op="samplejob"><i data-i="layers"></i><strong>交给后台思考</strong><small>比较方案、检查风险并总结</small></button>
+</div></div>
+<div id="transcript"></div></div>
+<div id="dock"></div>
+<div id="compose"><div id="box"><textarea id="input" aria-label="输入消息" maxlength="1800" placeholder="给千问发消息…" rows="2"></textarea>
+<div class="row"><div class="mode flex"><button data-op="front" id="front" class="on"><i data-i="chat"></i>对话</button><button data-op="back" id="back"><i data-i="layers"></i>后台思考</button></div><button class="primary" id="send" data-op="send" aria-label="发送"><i data-i="up"></i></button></div></div>
+<div class="hint" id="hint">仅保存在本机 · 回车发送，Shift + 回车换行</div></div>
+</main></div>
+<dialog id="panel"><div class="row"><h2 id="title"></h2><button data-op="close" aria-label="关闭"><i data-i="close"></i></button></div>
+<p id="desc"></p><div id="memPanel" hidden>
+<div class="row"><div class="mode flex"><button data-op="saved" id="saved">已保存</button><button data-op="pending" id="pending">待确认</button></div>
+<button data-op="addnote" class="primary">＋ 新记忆</button></div>
+<div id="library">
+<div class="row filterrow"><input id="filter" type="search" aria-label="搜索记忆" placeholder="搜索内容或来源"><select id="category" aria-label="筛选类别"><option>全部类别</option><option>事实</option><option>偏好</option><option>技能</option></select></div>
+<div class="row"><label class="flex"><input id="auto" type="checkbox">回复后整理我的原话</label><button data-op="importFile" class="outline">导入 AgentMem</button></div>
+<input hidden id="file" type="file" accept=".json,application/json">
+<small id="workload"></small></div>
+<div id="form" hidden>
+<div class="row filterrow"><b id="editTitle"></b><select id="kind" aria-label="记忆类型"><option>事实</option><option>偏好</option><option>技能</option></select></div>
+<textarea id="note" rows="4" maxlength="350" placeholder="例如，青苔项目的主色是琥珀色。" aria-label="新记忆"></textarea>
+<div id="similar"></div><div class="row"><small id="limit">最多 350 字</small><div class="flex"><button data-op="cancelNote">取消</button><button class="primary" data-op="remember" id="commitNote">保存记忆</button></div></div>
+</div></div>
+<div id="items"></div><p id="err"></p></dialog>
+<div class="toast" hidden id="toast"></div>
+<script>
+const $=id=>document.getElementById(id),esc=s=>String(s).replaceAll('&','&amp;').replaceAll('<','&lt;').replaceAll('>','&gt;').replaceAll('"','&quot;')
+const paths={plus:'M12 5v14M5 12h14',layers:'m2 7 10-5 10 5-10 5zM2 12l10 5 10-5M2 17l10 5 10-5',book:'M12 6Q7 3 2 5v14q5-2 10 1 5-3 10-1V5q-5-2-10 1v14',tool:'M14 6a5 5 0 0 0-5 7L3 19l2 2 6-6a5 5 0 0 0 7-5l-3 3-4-4zM17 3h4m-2-2v4',chat:'M21 12a9 9 0 0 1-13 8l-5 1 1-5a9 9 0 1 1 17-4',up:'M12 20V4m-7 7 7-7 7 7',close:'M5 5l14 14M19 5 5 19',chip:'M5 5h14v14H5zM9 9h6v6H9zM9 2v3m6-3v3M9 19v3m6-3v3M2 9h3m-3 6h3m14-6h3m-3 6h3',trash:'M3 6h18m-16 0 1 15h12l1-15M9 6V3h6v3m-5 4v7m4-7v7',menu:'M3 6h18M3 12h18M3 18h18',stop:'M6 6h12v12H6z'}
+function prose(text){
+ return esc(text).replace(/\*\*([^*\n]+)\*\*/g,'<strong>$1</strong>').replace(/^#{1,4} (.+)$/gm,'<b>$1</b>')
+}
+function icon(k,n=18){return '<svg width="'+n+'" height="'+n+'" viewBox="0 0 24 24" fill="'+(k==='stop'?'currentColor':'none')+'" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="'+paths[k]+'"/></svg>'}
+document.querySelectorAll('i[data-i]').forEach(i=>i.outerHTML=icon(i.dataset.i))
+let lines='<defs><linearGradient id="g"><stop stop-color="#9ecac1"/><stop offset=".4" stop-color="#137361"/><stop offset=".73" stop-color="#46a08b"/><stop offset="1" stop-color="#cfb66d"/></linearGradient></defs>'
+for(let i=0;i<28;i++){let d='';for(let x=0;x<=220;x+=2){const y=50+Math.sin(x*Math.PI/220)**1.2*(Math.sin(x/31+i*.09)*33+Math.sin(x/14-i*.04)*12);d+=(x?'L':'M')+x+' '+y.toFixed(2)}lines+='<path d="'+d+'" stroke="url(#g)" stroke-width=".95" opacity=".76" fill="none"/>'}
+$('ribbon').innerHTML=lines
+let correctionId=0,state,chat=0,mode='front',view='',polling=false,sending=false,version=0,timer
+const tools={calculate:'计算器',clock:'本机时钟',recall:'记忆检索'}
+const set=(id,v)=>{let el=$(id);if(el._last!==v){el.innerHTML=v;el._last=v}}
+function toast(msg){if($('panel').open){$('err').textContent=msg;return}$('toast').textContent=msg;$('toast').hidden=false;clearTimeout(timer);timer=setTimeout(()=>$('toast').hidden=true,2700)}
+async function api(op,data={}){let r=await fetch('/api/'+op,{method:'POST',headers:{'Content-Type':'application/json'},body:JSON.stringify(data)}),v=await r.json();if(!r.ok)throw Error(v.error||'请求失败');return v}
+function compose(){
+ const bg=mode==='back', busy=state?.busy&&!bg, active=state?.turns.find(t=>['排队','生成中'].includes(t.status))
+ $('input').placeholder=bg?'输入一个需要分析的问题…':'给千问发消息…'
+ $('input').maxLength=bg?900:1800
+ for(let id of ['front','back'])$(id).classList.toggle('on',id===mode)
+ $('send').disabled=sending||!state||(busy?!active:!$('input').value.trim())
+ $('send').ariaLabel=busy?'停止生成':'发送';set('send',icon(busy?'stop':'up',21))
+ $('hint').textContent=bg?'最多 5 个任务 · 前台提问会优先处理':busy?'正在生成回复 · 可以切换到后台思考添加任务':'仅保存在本机 · 回车发送，Shift + 回车换行'
+}
+function draw(s){
+ const changed=chat!==s.chat||state?.turns.length!==s.turns.length
+ state=s;chat=s.chat
+ $('model').textContent=s.model.replace('qwen','Qwen').replace(':',' · ').replace(/b$/,'B')
+ $('provider').textContent=s.runtime?'独立进程 · 8K 上下文':'Ollama · 8K 上下文'
+ if(s.runtime) $('model').textContent+=' · 单槽'
+ $('stat').textContent=s.runtime?.mode==='内存不足'?'内存不足':s.live?(s.live[0]==='bg'?'后台思考中':s.live[0]==='review'?'整理记忆中':'正在回复'):'本机就绪'
+ document.querySelector('.dot').classList.toggle('busy',!!s.live)
+ $('jc').textContent=s.jobs.filter(j=>j.status!=='完成').length;$('mc').textContent=s.proposals.length?s.proposals.length+' 待确认':s.memories.length
+ $('mc').classList.toggle('review',!!s.proposals.length)
+ $('status').dataset.op=s.live?.[0]==='review'?'mem':'jobs'
+ set('history',s.chats.map(c=>'<div class="'+(c.id===chat?'active':'')+'"><button class="grow" data-op="select" data-id="'+c.id+'"><span>'+esc(c.title)+'</span></button><button class="trash" aria-label="删除对话" data-op="delete" data-id="'+c.id+'">'+icon('trash',15)+'</button></div>').join(''))
+ const empty=!s.turns.length, feed=$('feed'),near=feed.scrollHeight-feed.scrollTop-feed.clientHeight<90
+ $('home').hidden=!empty;feed.classList.toggle('empty',empty)
+ let parent=$(empty?'landing':'dock');if($('compose').parentNode!==parent)parent.append($('compose'))
+ set('transcript',s.turns.map(t=>{
+ let m=t.meta,info=m.seconds?m.seconds+' 秒 · '+m.tps+' token/s'+(m.limited?' · 已达输出上限':''):t.status
+ return '<div class="bubble">'+esc(t.question)+'</div><div class="flex"><b>栖问</b></div><div class="text">'+prose(t.answer||'…')+'</div><div class="meta">'+info+(m.review_error?' · 记忆整理失败，可手动保存':'')+(m.tools||[]).map(t=>'<span class="tag '+(t.ok?'':'warn')+'" title="'+esc(t.result)+'">'+esc(tools[t.name]||t.name)+(t.ok?' ✓':' 失败')+'</span>').join('')+(m.memories?.length?'<button data-op="trace" data-id="'+t.id+'">召回 '+m.memories.length+' 条记忆</button>':'')+(t.status==='完成'?'<button data-op="save" data-id="'+t.id+'">存为记忆</button><button data-op="correct" data-id="'+t.id+'">纠正工具</button>':'')+'</div>'}).join(''))
+ if(near||changed||state?.busy&&feed.scrollHeight<feed.clientHeight+140)feed.scrollTop=feed.scrollHeight
+ compose();if($('panel').open)renderPanel()
+}
+let tab='saved', editing=false, replacing=0, proposal=0, traceId=0, stamp=0
+function library(mode){
+ tab=mode;editing=false;proposal=replacing=0;stamp++
+ $('form').hidden=true;$('library').hidden=false;$('filter').value='';$('category').selectedIndex=0
+ $('err').textContent=''
+ renderPanel()
+}
+function editor(body='',kind='事实',pid=0,mid=0){
+ editing=true;proposal=pid;replacing=mid
+ $('library').hidden=true;$('form').hidden=false;$('editTitle').textContent=pid?'确认候选':mid?'修改记忆':'添加记忆'
+ $('note').value=body;$('kind').value=kind;$('err').textContent=''
+ renderPanel();$('note').focus();similar()
+}
+async function similar(){
+ let token=++stamp, text=$('note').value.trim()
+ $('limit').textContent=text.length+' / 350'
+ $('commitNote').textContent=replacing?'更新记忆':'保存记忆'
+ $('commitNote').disabled=!text||text.length>350
+ $('similar').innerHTML=''
+ if(!text||replacing)return
+ try{
+  let v=await api('similar',{text})
+  if(token!==stamp||!v.matches.length)return
+  $('similar').innerHTML='<small>找到相近记忆。若内容有变化，可选择替换旧条目。</small>'+v.matches.map(m=>'<div class="row"><span>'+esc(m.body)+'</span><button class="outline" data-op="replace" data-id="'+m.id+'">替换此条</button></div>').join('')
+ }catch(e){toast(e.message)}
+}
+function memories(s,button){
+ $('saved').textContent='已保存 '+s.memories.length;$('pending').textContent='待确认 '+s.proposals.length
+ for(let k of ['pending','saved'])$(k).classList.toggle('on',k===tab)
+ $('auto').checked=s.auto
+ $('workload').textContent=s.queued?'还有 '+s.queued+' 轮对话待整理':'支持单个 Slot 的 JSON 快照，导入后逐条确认。'
+ if(editing)return ''
+ let pending=tab==='pending',q=$('filter').value.trim().toLowerCase(),c=$('category').value
+ let list=(pending?s.proposals:s.memories).filter(m=>(m.body+m.source).toLowerCase().includes(q)&&(c==='全部类别'||m.kind===c))
+ let h=list.map(m=>'<div class="item"><div class="flex"><span class="tag">'+esc(m.kind)+'</span><small>'+esc(m.source)+(pending?'':' · 召回 '+m.uses+' 次')+(m.pinned?(m.kind==='偏好'?' · 每轮使用':' · 已置顶'):'')+'</small></div><div class="text">'+esc(m.body)+'</div><div class="flex">'+(pending?button('review',m.id,'确认或修改')+button('dismiss',m.id,'忽略'):button('edit',m.id,'编辑')+button('pin',m.id,m.kind==='偏好'?(m.pinned?'取消常驻':'每轮使用'):(m.pinned?'取消置顶':'置顶'))+button('forget',m.id,'删除'))+'</div></div>').join('')
+ return h||'<div class="blank">'+(q||c!=='全部类别'?'没有匹配的记忆':pending?'没有待确认的记忆':'还没有保存的记忆')+'</div>'
+}
+function trace(s){
+ let meta=s.turns.find(t=>t.id===traceId)?.meta
+ if(!meta)return ''
+ return '<span class="tag">'+esc(meta.topic||'历史记录')+' · 第 '+(meta.depth||1)+' 轮</span>'+meta.memories.map(id=>{
+   let m=s.memories.find(m=>m.id===id),r=meta.recall?.find(r=>r.id===id)
+   return '<div class="item"><small>'+esc(r?.reason||'检索')+(m?' · '+esc(m.source):'')+'</small><div class="text">'+esc(m?.body||'这条记忆已更新或删除')+'</div></div>'
+ }).join('')
+}
+$('filter').oninput=$('category').onchange=renderPanel
+$('note').oninput=()=>{let n=++stamp;setTimeout(()=>{if(n===stamp)similar()},240)}
+$('auto').onchange=async()=>{try{await api('auto',{enabled:$('auto').checked});await refresh(true)}catch(e){toast(e.message)}}
+$('file').onchange=async()=>{
+ let f=$('file').files[0];$('file').value='';if(!f)return
+ try{
+  if(f.size>5*1024*1024)throw Error('快照大于 5 MB，请先缩小文件。')
+  let data=JSON.parse(await f.text())
+  if(!Array.isArray(data?.facts))throw Error('请使用单个 Slot 的快照 JSON，顶层需要 facts 数组。')
+  let facts=data.facts.map(x=>({text:x?.text,slot_id:x?.slot_id,type:x?.type,protected:x?.protected,superseded:x?.superseded,superseded_by:x?.superseded_by,deleted_at:x?.deleted_at,status:x?.status}))
+  let v=await api('import',{facts});await refresh(true);library('pending')
+  toast('新增 '+v.added+' 条候选，跳过 '+v.skipped+' 条重复、受保护或格式不符的记录。')
+ }catch(e){toast(e instanceof SyntaxError?'无法解析 JSON 文件':e.message)}
+}
+
+function show(v){
+ view=v;$('err').textContent='';$('memPanel').hidden=v!=='mem';if(v==='mem')library(state.proposals.length?'pending':'saved')
+ $('title').textContent={trace:'本轮召回',mem:'长期记忆',jobs:'后台思考',correct:'纠正工具选择',tools:'工具经验'}[v]
+ $('desc').textContent={trace:'以下内容曾作为本轮的参考，实际回答可能只用到其中一部分。',mem:'确认后才会跨对话使用。最多两条偏好可设为每轮使用，技能不会随时间降权。删除记忆不会移除聊天记录。',jobs:'每次处理一个阶段。前台提问会打断当前阶段，稍后从该阶段重新开始。',correct:'下次遇到相同问法时，只向模型提供你指定的工具。计算题可以替换数字。你可以在工具经验中重置这些选择。',tools:'按请求类型记录调用结果。每次执行成功加 1 分，失败减 2 分，分数会影响下次的工具顺序。执行成功不代表答案正确。'}[v]
+ renderPanel();$('panel').showModal()
+}
+function renderPanel(){
+ let s=state,h='',button=(op,id,label)=>'<button class="outline" data-op="'+op+'" data-id="'+id+'">'+label+'</button>'
+ if(view==='mem')h=memories(s,button)
+ if(view==='trace')h=trace(s)
+ if(view==='correct')h='<div class="text">'+esc(s.turns.find(t=>t.id===correctionId)?.question||'')+'</div><div class="flex" style="flex-wrap:wrap">'+Object.entries({...tools,none:'不使用工具'}).map(([k,v])=>button('prefer-'+k,correctionId,v)).join('')+'</div>'
+ if(view==='tools')h='<small>已保存 '+s.fixes+' 条工具纠正</small>'+Object.entries(tools).map(([k,v])=>'<div class="item"><h3>'+v+'</h3>'+(s.experience.filter(e=>e.tool===k).map(e=>'<div class="row"><span>'+e.kind+' · 成功 '+e.ok+' 次，失败 '+e.fail+' 次</span><b>'+(e.ok-2*e.fail)+' 分</b></div>').join('')||'<small>尚未调用</small>')+'</div>').join('')+(s.experience.length||s.fixes?'<br>'+button('reset',0,'重置工具经验'):'')
+ if(view==='jobs')h=button('addjob',0,'＋ 新建后台任务')+s.jobs.map(j=>'<div class="item"><h3>'+esc(j.question)+'</h3><div class="row"><span class="tag">'+j.status+' · '+j.stages.length+'/3</span><small>前台打断 '+j.interrupts+' 次</small></div><progress max="3" value="'+j.stages.length+'"></progress>'+esc(j.error)+j.stages.map((x,n)=>'<details id="stage'+j.id+'_'+n+'"><summary>'+['方案','风险检查','综合结论'][n]+'</summary><div class="text">'+prose(x)+'</div></details>').join('')+'<div class="flex">'+(j.status==='完成'?button('result',j.id,'存结论为记忆'):['出错','暂停'].includes(j.status)?button('resume',j.id,'继续'):button('pause',j.id,'暂停'))+button('remove',j.id,'删除')+'</div></div>').join('')
+ if(view==='jobs'&&s.runtime){
+  let r=s.runtime,gib=n=>(n/1024).toFixed(2)
+  h='<div class="item"><h3>单槽推理 · '+esc(r.mode)+'</h3><div class="row"><b>'+gib(r.current)+' / '+gib(r.budget)+' GiB</b><small>历史峰值 '+gib(r.peak)+' GiB</small></div><progress max="'+r.budget+'" value="'+r.current+'"></progress><small>8K 上下文 · 旧提示 '+r.cache+' MiB · 检查点 '+r.checkpoints+' · 超预算 '+r.overruns+' 次</small><p>仅统计独立推理进程。超出预算后会关闭旧提示缓存，重新加载并重试一次。</p>'+(r.current&&!s.live&&!s.busy&&!s.queued&&!s.jobs.some(j=>j.status==='等待')?button('release',0,'释放模型内存'):'')+'</div>'+h
+ }
+ const open=[...document.querySelectorAll('details[open]')].map(el=>el.id)
+ set('items',h)
+ open.forEach(id=>{if($(id))$(id).open=true})
+}
+async function refresh(force=false){
+ if(polling&&!force)return
+ const v=++version;polling=true
+ try{let r=await fetch('/state?chat='+chat);let s=await r.json();if(v===version)draw(s)}
+ catch(e){$('stat').textContent='本机服务未连接'}
+ finally{if(v===version)polling=false}
+}
+function resize(){let i=$('input');i.style.height='64px';i.style.height=Math.max(64,i.scrollHeight)+'px';compose()}
+async function act(op,id){
+ let input=$('input'),side=document.querySelector('aside')
+ if(op==='toggle'){side.classList.toggle('open');return}
+ side.classList.remove('open')
+ if(!state)return
+ if(['mem','jobs','tools'].includes(op)){show(op);return}
+ if(op==='close'){$('panel').close();return}
+ if(['front','back','example','samplejob','addjob'].includes(op)){
+   $('panel').close();mode=['back','samplejob','addjob'].includes(op)?'back':'front'
+   if(op==='samplejob')input.value='如何在一台 Mac 上实现离线个人知识库？比较两种架构，并给出验证计划。'
+   if(op==='example')input.value='请用计算器核对 (172 + 321) × 28 的结果。'
+   resize();input.focus();return
+ }
+ if(op==='trace'){traceId=id;show('trace');return}
+ if(op==='saved'||op==='pending'||op==='cancelNote'){library(op==='cancelNote'?tab:op);return}
+ if(op==='addnote'){editor();return}
+ if(op==='importFile'){$('file').click();return}
+ if(op==='review'||op==='edit'){
+   let m=(op==='review'?state.proposals:state.memories).find(m=>m.id===id)
+   if(m)editor(m.body,m.kind,op==='review'?id:0,op==='edit'?id:0)
+   return
+ }
+ if(op==='correct'){correctionId=id;show('correct');return}
+ if(op==='save'||op==='result'){
+   let text=op==='save'?state.turns.find(t=>t.id===id).answer:state.jobs.find(j=>j.id===id).stages.at(-1)
+   show('mem');editor(text);if(text.length>350)toast('请先精简至 350 字以内再保存。');return
+ }
+ try{
+  if(op.startsWith('prefer-')){await api('correct',{id,text:op.slice(7)});$('panel').close();toast('已保存，下一次相同问法时生效')}
+  else if(op==='send'){
+    if(sending)return
+    if(state.busy&&mode==='front'){
+     let active=state.turns.find(t=>['排队','生成中'].includes(t.status));if(active)await api('stop',{id:active.id})
+    }else{
+     let text=input.value.trim();if(!text)return
+     sending=true;compose();let bg=mode==='back'
+     await api(bg?'job':'ask',{id:chat,text});input.value='';mode='front';resize();if(bg)toast('任务已加入后台，点击右上角查看')
+    }
+  }else if(op==='select'){chat=id;$('feed').scrollTop=1e7}
+  else if(op==='new'){chat=(await api('new')).chat;mode='front';input.value='';resize()}
+  else if(op==='remember'||op==='replace'){
+   let target=op==='replace'?id:replacing
+   if(target&&!confirm('确认用新内容替换旧记忆？旧内容将不再参与检索。'))return
+   await api('remember',{text:$('note').value,id:target,kind:$('kind').value,proposal})
+   await refresh(true);library(tab==='pending'&&state.proposals.length?'pending':'saved')
+   toast(target?'已更新记忆':'已保存记忆');return
+  }
+  else{
+   if(['forget','delete','reset','remove'].includes(op)&&!confirm('确定'+({forget:'删除这条记忆',delete:'删除这段对话',reset:'清空工具评分和纠正记录',remove:'删除任务和已生成的结果'}[op])+'？'))return
+   await api(op,{id})
+  }
+  await refresh(true)
+ }catch(e){toast(e.message)}finally{sending=false;compose()}
+}
+document.addEventListener('click',e=>{let b=e.target.closest('[data-op]');if(b)act(b.dataset.op,+b.dataset.id);else if(!e.target.closest('aside'))document.querySelector('aside').classList.remove('open')})
+$('input').addEventListener('input',resize)
+$('input').addEventListener('keydown',e=>{if(e.key==='Enter'&&!e.shiftKey&&!e.isComposing){e.preventDefault();if(!(state?.busy&&mode==='front'))act('send')}})
+async function poll(){await refresh();setTimeout(poll,state?.busy?110:state?.live?600:1800)}poll()
+</script>
+</html>

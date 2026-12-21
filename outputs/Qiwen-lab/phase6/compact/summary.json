@@ -1,0 +1,71 @@
+[
+  {
+    "name": "resident",
+    "peak_gib": 18.903746247291565,
+    "within_target": null,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 1.1097458330914378,
+    "tps_after_first_96": 121.47421811922287,
+    "decode_tokens": 1022,
+    "decode_tps": 121.88666975843202,
+    "p50_ms": 7.984,
+    "p95_ms": 9.603,
+    "ttft_s": [
+      0.4716845420189202,
+      0.11821862496435642
+    ],
+    "hit_rate": null,
+    "io_wait_fraction": 0.0,
+    "requested_mib_per_token": 0.0,
+    "disk_mib_per_token": 0.0
+  },
+  {
+    "name": "paged4",
+    "peak_gib": 3.7165864929556847,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 0.7428690001834184,
+    "tps_after_first_96": 13.60590118024161,
+    "decode_tokens": 1022,
+    "decode_tps": 13.89237366249888,
+    "p50_ms": 72.3485,
+    "p95_ms": 93.832,
+    "ttft_s": [
+      1.1666146668139845,
+      1.123454042011872
+    ],
+    "hit_rate": 0.6231745352250488,
+    "io_wait_fraction": 0.38507622546793613,
+    "requested_mib_per_token": 203.4857509784736,
+    "disk_mib_per_token": 203.10188356164383
+  },
+  {
+    "name": "paged6",
+    "peak_gib": 5.699284456670284,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 0.8464882499538362,
+    "tps_after_first_96": 14.1975032769015,
+    "decode_tokens": 1022,
+    "decode_tps": 14.586460283997802,
+    "p50_ms": 69.8435,
+    "p95_ms": 86.999,
+    "ttft_s": [
+      1.0398722090758383,
+      0.9453436669427902
+    ],
+    "hit_rate": 0.7859894814090019,
+    "io_wait_fraction": 0.27375894594565353,
+    "requested_mib_per_token": 115.56568003913894,
+    "disk_mib_per_token": 113.7095156555773
+  }
+]

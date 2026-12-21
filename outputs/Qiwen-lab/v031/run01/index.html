@@ -1,0 +1,230 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>栖问 0.31 · 专家预测与异步预加载</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#123b34;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,92%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid #bacac3}
+a{color:#116957;text-underline-offset:4px}h1{font-size:clamp(30px,4.5vw,56px);line-height:1.24;letter-spacing:-.035em;margin:12px 0}
+.tag{color:#18755e;font:600 12px ui-monospace,monospace;margin-top:48px}p{color:#4a635d;max-width:85ch}
+section{padding:clamp(16px,3vw,40px);background:#103d36;color:#f6f6ee;border-radius:18px;margin:28px 0}section p,section small{color:#c0d6ce}section p{margin:28px 0 0;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-bottom:1px solid #437167;padding-bottom:28px;margin-bottom:26px;align-items:center}
+strong{color:#c3ef8c;font:600 clamp(42px,6vw,74px)/1.12 -apple-system,sans-serif;letter-spacing:-.05em}h3{margin:0 0 6px;color:#c3ef8c;font-size:20px}
+.bar{display:grid;grid-template-columns:125px auto 60px 62px;gap:12px;align-items:center;padding:8px 0;text-align:right}.bar span{text-align:left}
+.rail,i{height:11px;background:#305851;border-radius:3px}i{display:block;background:#83b9aa}.top i{background:#c3ef8c}.top b{color:#c3ef8c}
+h2{margin:48px 0 8px;font-size:clamp(20px,2.35vw,27px);letter-spacing:-.025em}.scroll{overflow-x:auto}
+table{background:#fff;width:100%;font-size:13px;border-spacing:0;border:1px solid #dae4df;border-radius:12px;overflow:hidden}
+th,td{text-align:right;padding:12px 9px;white-space:nowrap;border-bottom:1px solid #e3ece6}th:first-child,td:first-child{text-align:left}th{background:#e1ede7}
+tr:hover,details[open]{background:#ecf3e9}details{padding:11px 14px;border-top:1px solid #d2ded5}summary{cursor:pointer;font-weight:500}
+details p,li{font-size:16px;color:#123b34}ul{padding-left:8px;list-style:none}footer{margin:30px 0 18px;justify-content:flex-start;flex-wrap:wrap;gap:12px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.bar{grid-template-columns:94px auto 42px 45px;gap:6px;font-size:13px}header,footer{font-size:13px}.tag{font-size:10px}}
+
+    .row{display:grid;grid-template-columns:105px 1fr 55px;align-items:center;gap:12px;margin:10px 0}
+    .row b{text-align:right}.line{height:14px;background:#315b51;position:relative;border-radius:3px}
+    .line:after{content:"";position:absolute;top:-3px;bottom:-3px;left:62.5%;width:2px;background:#ffc078}
+    .fill{height:100%;background:#7ab6ac;border-radius:3px}.row:last-child .fill{background:#c3ef8c}
+    .chart,.chart[open]{background:none;padding:12px 0;border-color:#427369}
+    .chart summary{color:#d9efdc}pre{white-space:pre-wrap;overflow-wrap:anywhere}
+    .split{display:flex;height:18px;border-radius:4px;overflow:hidden;margin:18px 0}
+    .split span:first-child{background:#126d5b}.split span:nth-child(2){background:#72b6a3}.split span:last-child{background:#d58d47}
+    .tip{font-weight:600;color:#176c56}a{text-underline-offset:3px}footer{row-gap:8px}
+    </style></head><body><main><header><b>栖问　/　实验 0.31</b><div><a href="metrics.csv">成绩 CSV</a>　<a href="summary.json">汇总 JSON</a></div></header>
+    <p class="tag">QWEN3.5-35B-A3B　 /　 4 BIT　 /　 SINGLE SESSION</p>
+    <h1>提前一层读专家，<br>能把生成速度提到每秒 25 个 token 吗？</h1>
+    <p>Apple M5 Max · 128 GiB 统一内存 · 8 GiB 推理进程预算 · 40 层 · 每层 256 选 8</p>
+    <section><div class="hero"><div><strong>26.46</strong> token/s<br>预取开启　·　峰值 7.869 GiB</div>
+    <div><h3>主测试合并达标，仍有轮次未达标</h3>
+    对比关闭预取 +45.1%，对比上一版重跑 +23.8%。每轮 381 个解码步。橙线标记 25 token/s，展开查看分轮结果。</div></div>
+    <p style="margin:0 0 18px;font-size:16px;color:#e8f4ef">独立复测　·　新题 20.99 token/s　·　长回答 19.45 token/s　·　长回答匹配 1001/1001 个 ID</p>
+    <details class="chart" open><summary>合并　·　token/s</summary><div class="row"><span>v0.30 重跑</span><div class="line"><div class="fill" style="width:53.434%"></div></div><b>21.37</b></div><div class="row"><span>关闭预取</span><div class="line"><div class="fill" style="width:45.596%"></div></div><b>18.24</b></div><div class="row"><span>异步预取</span><div class="line"><div class="fill" style="width:66.151%"></div></div><b>26.46</b></div></details><details class="chart" ><summary>第一轮　·　token/s</summary><div class="row"><span>v0.30 重跑</span><div class="line"><div class="fill" style="width:57.562%"></div></div><b>23.02</b></div><div class="row"><span>关闭预取</span><div class="line"><div class="fill" style="width:44.566%"></div></div><b>17.83</b></div><div class="row"><span>异步预取</span><div class="line"><div class="fill" style="width:61.119%"></div></div><b>24.45</b></div></details><details class="chart" ><summary>第二轮　·　token/s</summary><div class="row"><span>v0.30 重跑</span><div class="line"><div class="fill" style="width:49.858%"></div></div><b>19.94</b></div><div class="row"><span>关闭预取</span><div class="line"><div class="fill" style="width:46.675%"></div></div><b>18.67</b></div><div class="row"><span>异步预取</span><div class="line"><div class="fill" style="width:72.086%"></div></div><b>28.83</b></div></details></section>
+    <h2>01　同机对照</h2><p>点击分轮速度可查看原始记录。合并速度按总生成步数除以总耗时计算。P95 为解码单步延迟。512 和短题列为首字等待秒数，排除加载与分词。</p>
+    <div class="scroll"><table><thead><tr><th>方案</th><th>第一轮</th><th>第二轮</th><th>合并 tok/s</th><th>峰值 GiB</th><th>P95 ms</th><th>512 首字 s</th><th>短题首字 s</th><th>读盘等待 ms/步</th><th>MiB/步</th></tr></thead>
+    <tr><td>v0.30 重跑</td><td><a href="old1.json">23.02</a></td><td><a href="old2.json">19.94</a></td>
+        <td><b>21.37</b></td><td>7.736</td><td>70.1</td><td>6.87</td><td>0.69</td><td>11.41</td><td>66.58</td></tr><tr><td>关闭预取</td><td><a href="sync1.json">17.83</a></td><td><a href="sync2.json">18.67</a></td>
+        <td><b>18.24</b></td><td>7.866</td><td>78.3</td><td>7.22</td><td>0.73</td><td>12.05</td><td>66.58</td></tr><tr><td>异步预取</td><td><a href="gpu1.json">24.45</a></td><td><a href="gpu2.json">28.83</a></td>
+        <td><b>26.46</b></td><td>7.869</td><td>61.6</td><td>6.90</td><td>0.67</td><td>8.21</td><td>75.85</td></tr></table></div>
+    <h2>02　预取的收益与代价</h2>
+    <p class="tip">两轮共发起 15,950 次预取，命中 73.8%，覆盖真实缺页的 39.1%。</p>
+    <div class="split"><span style="width:70.31975%"></span><span style="width:3.43574%"></span><span style="width:26.24451%"></span></div>
+    <p>深绿为整组提前就绪的有效读取 11,216 条，浅绿为整组尚未完成时命中的 548 条，橙色为误读 4,186 条。每步可见读盘等待减少 3.83 ms，读取量增加 13.9%。其他耗时差异无法全部归因于预取。</p>
+    <p>离线校准在 384 个位置上生成建议，Core ML 计划中的 39/39 个卷积首选 ANE。在线用 MLX GPU 预测下一层候选，CPU 用 GCD 异步读取。原始路由确认后才交换槽位。<a href="calibration.json">逐层校准曲线</a></p>
+    <h2>03　输出一致性与长回答</h2><p>ARC-Challenge 测试集前 20 题，常驻与预取版分别答对 19、19 题。错题为 MCAS_2006_9_44 选 C，答案 D。磁盘比例为进程解码读取计数除以逻辑读取量。</p>
+    <div class="scroll"><table><thead><tr><th>测试</th><th>tok/s</th><th>峰值 GiB</th><th>P95 ms</th><th>匹配 ID</th><th>磁盘比例</th></tr></thead><tr><td><a href="gpu1.json">完整轮 · 含 ARC</a></td><td>24.45</td><td>7.867</td><td>74.4</td><td>404/404</td><td>100.0%</td></tr><tr><td><a href="gpu2.json">性能轮</a></td><td>28.83</td><td>7.869</td><td>52.6</td><td>384/384</td><td>100.0%</td></tr><tr><td><a href="legacy.json">v0.30 原始压力题</a></td><td>24.18</td><td>7.866</td><td>81.7</td><td>384/384</td><td>100.0%</td></tr><tr><td><a href="extra.json">新题 · 开启</a></td><td>20.99</td><td>7.798</td><td>70.7</td><td>384/384</td><td>100.0%</td></tr><tr><td><a href="extra_sync.json">新题 · 关闭</a></td><td>15.06</td><td>7.797</td><td>87.2</td><td>384/384</td><td>100.0%</td></tr><tr><td><a href="long_gpu.json">长回答 · 异步预取</a></td><td>19.45</td><td>7.817</td><td>83.0</td><td>1001/1001</td><td>100.0%</td></tr><tr><td><a href="long_sync.json">长回答 · 关闭预取</a></td><td>15.54</td><td>7.814</td><td>85.8</td><td>1001/1001</td><td>100.0%</td></tr></table></div>
+    <p>8 GiB 为进程峰值目标，未对整机限内存。主表使用完整指令，历史压力题单独比较。长回答和新题各一轮，未混入主成绩。</p>
+    <h2>04　逐题输出</h2><details><summary>第一轮　/　clean512　 ·　20.11 tok/s　·　预取命中 2629/3756</summary>
+            <p>输入 512 个 token，输出 128 个 token，首字 6.90 秒。以下为实际生成片段。</p><pre>以下是对您提供的虚构仓储记录的逐行复述与解释：
+
+### 记录复述与解释
+
+| 编号 | 复述内容 | 记录解释 |
+| :--- | :--- | :--- |
+| **000** | 蓝色物品入库三件，红色物品出库两件。 | 该笔业务记录显示：库存中蓝色物品增加 3 件，红色物品减少 2 件。 |
+| **001** | 蓝色物品入库三件，红色物品出库两件。 | 该笔业务记录显示：库存中蓝色物品增加 </pre></details><details><summary>第一轮　/　code　 ·　24.21 tok/s　·　预取命中 1554/1964</summary>
+            <p>输入 35 个 token，输出 128 个 token，首字 0.69 秒。以下为实际生成片段。</p><pre>Here is a complete implementation of a Binary Search Tree (BST) in Python, including the core operations and a robust set of unit tests covering edge cases.
+
+### Implementation Details
+
+The implementation includes:
+1.  **`Node` class**: Represents individual tree nodes.
+2.  **`BST` class**: Manages the tree structure with methods for `insert`, `lookup`, and `in_order_traversal`.
+3.  **Unit Tests**: Uses Python&#x27;s `unittest` framework to cover standard scenarios and edge cases (empty tree, duplicates, single node, skewed trees).
+
+```python
+import unittest
+
+class</pre></details><details><summary>第一轮　/　zh　 ·　31.58 tok/s　·　预取命中 1699/2255</summary>
+            <p>输入 36 个 token，输出 128 个 token，首字 0.64 秒。以下为实际生成片段。</p><pre>### 第一节：需求调研与选址评估
+图书馆的筹建始于深入的城市人口分布与阅读习惯调研，相关部门需要分析周边社区的教育资源缺口。专家团队会综合考量交通便利性、周边建筑密度以及未来的城市规划方向，以筛选出最合适的候选地块。最终选址必须确保既能服务核心读者群，又具备扩展空间以适应未来几十年的增长需求。
+
+### 第二节：功能规划与空间布局
+在确定地点后，建筑师团队会与图书馆管理员紧密合作，根据不同类型的阅读需求划分功能区域。规划中需特别考虑儿童阅览区、静音研究区、多媒体互动区以及无障碍通道的</pre></details><details><summary>第二轮　/　clean512　 ·　27.54 tok/s　·　预取命中 2629/3756</summary>
+            <p>输入 512 个 token，输出 128 个 token，首字 6.90 秒。以下为实际生成片段。</p><pre>以下是对您提供的虚构仓储记录的逐行复述与解释：
+
+### 记录复述与解释
+
+| 编号 | 复述内容 | 记录解释 |
+| :--- | :--- | :--- |
+| **000** | 蓝色物品入库三件，红色物品出库两件。 | 该笔业务记录显示：库存中蓝色物品增加 3 件，红色物品减少 2 件。 |
+| **001** | 蓝色物品入库三件，红色物品出库两件。 | 该笔业务记录显示：库存中蓝色物品增加 </pre></details><details><summary>第二轮　/　code　 ·　26.66 tok/s　·　预取命中 1554/1964</summary>
+            <p>输入 35 个 token，输出 128 个 token，首字 0.68 秒。以下为实际生成片段。</p><pre>Here is a complete implementation of a Binary Search Tree (BST) in Python, including the core operations and a robust set of unit tests covering edge cases.
+
+### Implementation Details
+
+The implementation includes:
+1.  **`Node` class**: Represents individual tree nodes.
+2.  **`BST` class**: Manages the tree structure with methods for `insert`, `lookup`, and `in_order_traversal`.
+3.  **Unit Tests**: Uses Python&#x27;s `unittest` framework to cover standard scenarios and edge cases (empty tree, duplicates, single node, skewed trees).
+
+```python
+import unittest
+
+class</pre></details><details><summary>第二轮　/　zh　 ·　33.09 tok/s　·　预取命中 1699/2255</summary>
+            <p>输入 36 个 token，输出 128 个 token，首字 0.68 秒。以下为实际生成片段。</p><pre>### 第一节：需求调研与选址评估
+图书馆的筹建始于深入的城市人口分布与阅读习惯调研，相关部门需要分析周边社区的教育资源缺口。专家团队会综合考量交通便利性、周边建筑密度以及未来的城市规划方向，以筛选出最合适的候选地块。最终选址必须确保既能服务核心读者群，又具备扩展空间以适应未来几十年的增长需求。
+
+### 第二节：功能规划与空间布局
+在确定地点后，建筑师团队会与图书馆管理员紧密合作，根据不同类型的阅读需求划分功能区域。规划中需特别考虑儿童阅览区、静音研究区、多媒体互动区以及无障碍通道的</pre></details><details><summary>新题　/　extra0　 ·　22.94 tok/s　·　预取命中 2510/3354</summary>
+            <p>输入 31 个 token，输出 128 个 token，首字 0.70 秒。以下为实际生成片段。</p><pre>这是一道非常适合初学者练习逻辑推理和几何基础概念的证明题。它不需要复杂的辅助线，但要求对“全等三角形”的判定条件有清晰的理解。
+
+### 题目：等腰三角形的底角相等
+
+**已知**：
+在 $\triangle ABC$ 中，$AB = AC$（即 $\triangle ABC$ 是等腰三角形，且 $AB$ 和 $AC$ 为腰）。
+
+**求证**：
+$\angle B = \angle C$（即两个底角相等）。
+
+---
+
+### 详细证明过程
+
+这是几何学中著名的“等边对</pre></details><details><summary>新题　/　extra1　 ·　19.94 tok/s　·　预取命中 1987/2569</summary>
+            <p>输入 31 个 token，输出 128 个 token，首字 0.68 秒。以下为实际生成片段。</p><pre>**MEMORANDUM**
+
+**TO:** Engineering Leadership, Product Management, and Hardware Teams
+**FROM:** Systems Architecture Group
+**DATE:** October 26, 2023
+**SUBJECT:** Tradeoffs of Real-Time Audio Processing on Battery-Powered Devices
+
+### 1. Executive Summary
+
+Real-time audio processing (e.g., noise cancellation, beamforming, voice activity detection, and spatial audio) is a critical feature for modern portable devices. However, implementing these algorithms on battery-powered hardware presents a complex set of tradeoffs between **latency**, **audio fidelity**, and **power consumption**. This memo</pre></details><details><summary>新题　/　extra2　 ·　20.33 tok/s　·　预取命中 1646/2208</summary>
+            <p>输入 34 个 token，输出 128 个 token，首字 0.64 秒。以下为实际生成片段。</p><pre>下面是一个完整的示例程序，包含：
+
+- 从 CSV 读取数据  
+- 按指定列分组  
+- 对数值列求和  
+- 按指定列排序  
+- 边界条件处理（空文件、缺失值、非数值列等）  
+- 简单测试用例  
+
+你可以直接保存为 `csv_group_sum_sort.py` 运行。
+
+```python
+#!/usr/bin/env python3
+# -*- coding: utf-8 -*-
+
+import csv
+import sys
+from collections import defaultdict
+from typing import List, Dict, Any, Optional, Tuple
+
+
+def read_csv(filepath: str)</pre></details><details><summary>长回答　/　sustained0　 ·　26.66 tok/s　·　预取命中 5997/7846</summary>
+            <p>输入 34 个 token，输出 489 个 token，首字 0.81 秒。以下为实际生成片段。</p><pre>尽管端侧大模型（On-Device LLM）通过量化等技术大幅减少了**激活参数**（即模型权重中实际参与计算的部分），但其**实际内存占用**仍可能很高，主要原因如下：
+
+1. **KV Cache（键值缓存）的线性增长**
+   在生成式任务中，随着对话轮数或生成长度的增加，模型需要缓存每一层注意力机制中计算出的 Key 和 Value 向量（即 KV Cache）。这部分内存占用与序列长度成正比，且通常不随模型参数量减少而显著降低。对于长上下文任务，KV Cache 的显存占用往往远超模型权重本身，成为内存瓶颈。
+
+2. **中间激活值（Intermediate Activations）的开销**
+   即使模型权重被量化（如从 FP16 降至 INT4），在推理过程中，每一层网络产生的中间激活值（如 Transformer 层输出的 Hidden States）通常仍需保留在较高精度（如 FP16 或 BF16）以保证数值稳定性。这些中间张量在深度网络中累积，其总大小可能占据推理内存的 50% 以上，远超量化后的权重占用。
+
+3. **多模型并发与系统冗余**
+   端侧设备通常需要同时运行多个组件（如语音识别、图像理解、系统调度等），大模型往往需要与其他模块共享内存空间。此外，为了应对突发的高负载，系统通常会预留较大的内存缓冲区（Buffer），导致实际可用内存远小于理论计算值。
+
+4. **量化带来的精度补偿与对齐开销**
+   虽然量化减少了权重体积，但为了维持模型效果，端侧推理引擎往往需要加载额外的查找表（Lookup Tables）或进行复杂的反量化操作。同时，为了适配硬件指令集（如 SIMD 或 NPU 指令），内存数据往往需要进行对齐（Alignment）处理，这会导致额外的内存碎片和未使用的填充空间。
+
+5. **操作系统与运行时环境的 overhead**
+   端侧操作系统（如 Android、iOS）及深度学习推理框架（如 ONNX Runtime, MLC LLM）本身包含大量的运行时库、线程栈、日志缓冲及异常处理机制。这些非模型相关的系统开销在资源受限的端侧设备上占比显著，使得“有效内存”与“总占用内存”之间存在较大差距。&lt;|im_end|&gt;</pre></details><details><summary>长回答　/　sustained1　 ·　15.45 tok/s　·　预取命中 8737/12215</summary>
+            <p>输入 32 个 token，输出 512 个 token，首字 0.50 秒。以下为实际生成片段。</p><pre>下面是一个使用 Python 实现的固定容量最近最少使用（LRU）缓存，并附带带断言的使用示例。
+
+## 实现思路
+
+- 使用 `dict` 存储键值对，实现 O(1) 访问。
+- 使用 `collections.OrderedDict` 或手动维护双向链表来记录访问顺序。
+- 当容量满时，删除最久未使用的项（通常是字典中第一个插入的键，或双向链表的尾部）。
+- 每次访问（get）或写入（put）都会更新该键为“最近使用”。
+
+下面使用 `collections.OrderedDict` 实现，代码简洁且高效。
+
+```python
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        if capacity &lt;= 0:
+            raise ValueError(&quot;capacity must be positive&quot;)
+        self.capacity = capacity
+        self.cache = OrderedDict()
+
+    def get(self, key):
+        &quot;&quot;&quot;
+        获取 key 对应的值。
+        如果 key 存在，将其移到最近使用位置，并返回 value；
+        如果 key 不存在，返回 -1。
+        &quot;&quot;&quot;
+        if key not in self.cache:
+            return -1
+        # 将访问的 key 移到末尾（最近使用）
+        self.cache.move_to_end(key)
+        return self.cache[key]
+
+    def put(self, key, value):
+        &quot;&quot;&quot;
+        插入或更新 key-value 对。
+        如果 key 已存在，更新 value 并移到最近使用位置；
+        如果 key 不存在且容量已满，则删除最久未使用的项（字典头部）。
+        &quot;&quot;&quot;
+        if key in self.cache:
+            # 更新值并移到末尾
+            self.cache.move_to_end(key)
+            self.cache[key] = value
+            return
+
+        # 如果容量已满，删除最久未使用的项（OrderedDict 的第一个元素）
+        if len(self.cache) &gt;= self.capacity:
+            self.cache.popitem(last=False)
+
+        # 插入新项到末尾
+        self.cache[key] = value
+
+    def size(self):
+        &quot;&quot;&quot;返回当前缓存中的元素个数。&quot;&quot;&quot;
+        return len(self.cache)
+
+    def clear(self):
+        &quot;&quot;&quot;清空缓存。&quot;&quot;&quot;
+        self.cache.clear()
+```
+
+## 带断言的使用示例
+
+```</pre></details>
+    <footer><a href="../plan.md">测试协议</a> · <a href="sustained.json">长回答数据</a> · <a href="tests.log">回归测试</a> · <a href="../../v030bench/run01/index.html">v0.30 成绩</a></footer></main></body></html>

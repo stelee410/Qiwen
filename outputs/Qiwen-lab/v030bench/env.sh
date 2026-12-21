@@ -1,0 +1,3 @@
+export PYTHONPATH="$PWD/../phase6"
+export HF_HUB_OFFLINE=1 TRANSFORMERS_OFFLINE=1 PYTHONDONTWRITEBYTECODE=1 TOKENIZERS_PARALLELISM=false
+py="$PWD/../../../work/follow/.venv/bin/python"

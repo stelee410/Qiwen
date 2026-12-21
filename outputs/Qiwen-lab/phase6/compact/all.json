@@ -1,0 +1,163 @@
+[
+  {
+    "name": "resident",
+    "peak_gib": 18.903746247291565,
+    "within_target": null,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 1.1097458330914378,
+    "tps_after_first_96": 121.47421811922287,
+    "decode_tokens": 1022,
+    "decode_tps": 121.88666975843202,
+    "p50_ms": 7.984,
+    "p95_ms": 9.603,
+    "ttft_s": [
+      0.4716845420189202,
+      0.11821862496435642
+    ],
+    "hit_rate": null,
+    "io_wait_fraction": 0.0,
+    "requested_mib_per_token": 0.0,
+    "disk_mib_per_token": 0.0
+  },
+  {
+    "name": "paged4",
+    "peak_gib": 3.7165864929556847,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 0.7428690001834184,
+    "tps_after_first_96": 13.60590118024161,
+    "decode_tokens": 1022,
+    "decode_tps": 13.89237366249888,
+    "p50_ms": 72.3485,
+    "p95_ms": 93.832,
+    "ttft_s": [
+      1.1666146668139845,
+      1.123454042011872
+    ],
+    "hit_rate": 0.6231745352250488,
+    "io_wait_fraction": 0.38507622546793613,
+    "requested_mib_per_token": 203.4857509784736,
+    "disk_mib_per_token": 203.10188356164383
+  },
+  {
+    "name": "paged6",
+    "peak_gib": 5.699284456670284,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 0.8464882499538362,
+    "tps_after_first_96": 14.1975032769015,
+    "decode_tokens": 1022,
+    "decode_tps": 14.586460283997802,
+    "p50_ms": 69.8435,
+    "p95_ms": 86.999,
+    "ttft_s": [
+      1.0398722090758383,
+      0.9453436669427902
+    ],
+    "hit_rate": 0.7859894814090019,
+    "io_wait_fraction": 0.27375894594565353,
+    "requested_mib_per_token": 115.56568003913894,
+    "disk_mib_per_token": 113.7095156555773
+  },
+  {
+    "name": "paged8",
+    "peak_gib": 7.67409360408783,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 0.7688024998642504,
+    "tps_after_first_96": 19.145483677048457,
+    "decode_tokens": 1022,
+    "decode_tps": 19.901942597544156,
+    "p50_ms": 47.1545,
+    "p95_ms": 75.97,
+    "ttft_s": [
+      0.9809217499569058,
+      0.6688050827942789
+    ],
+    "hit_rate": 0.8718505381604696,
+    "io_wait_fraction": 0.2309676110234725,
+    "requested_mib_per_token": 69.20070939334639,
+    "disk_mib_per_token": 68.09748043052838
+  },
+  {
+    "name": "paged12",
+    "peak_gib": 11.632150009274483,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 0.920458999928087,
+    "tps_after_first_96": 41.802617285985164,
+    "decode_tokens": 1022,
+    "decode_tps": 41.06910512991131,
+    "p50_ms": 22.586,
+    "p95_ms": 39.118,
+    "ttft_s": [
+      0.9420252500567585,
+      0.4231662910897285
+    ],
+    "hit_rate": 0.9527213796477495,
+    "io_wait_fraction": 0.1791966267937649,
+    "requested_mib_per_token": 25.530454990215265,
+    "disk_mib_per_token": 25.246422455968688
+  },
+  {
+    "name": "paged16",
+    "peak_gib": 15.589443430304527,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 1.017677207943052,
+    "tps_after_first_96": 59.996390121046325,
+    "decode_tokens": 1022,
+    "decode_tps": 56.583349615145394,
+    "p50_ms": 16.2885,
+    "p95_ms": 26.714,
+    "ttft_s": [
+      0.9194444168824703,
+      0.2809033328667283
+    ],
+    "hit_rate": 0.9796049412915852,
+    "io_wait_fraction": 0.1234040382514608,
+    "requested_mib_per_token": 11.013331702544031,
+    "disk_mib_per_token": 10.889065557729941
+  },
+  {
+    "name": "sync",
+    "peak_gib": 18.884810134768486,
+    "within_target": null,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 1.218601625179872,
+    "tps_after_first_96": 68.72815330673697,
+    "decode_tokens": 1022,
+    "decode_tps": 68.24094825013431,
+    "p50_ms": 14.529499999999999,
+    "p95_ms": 16.045,
+    "ttft_s": [
+      0.563514957902953,
+      0.18405262497253716
+    ],
+    "hit_rate": null,
+    "io_wait_fraction": 0.0,
+    "requested_mib_per_token": 0.0,
+    "disk_mib_per_token": 0.0
+  }
+]

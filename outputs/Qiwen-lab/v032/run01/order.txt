@@ -1,0 +1,8 @@
+ref resident trial
+old1 old trial
+fixed1 frozen trial
+live1 online trial
+live2 online trial
+fixed2 frozen trial
+old2 old trial
+regression online regress

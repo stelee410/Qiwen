@@ -1,0 +1,117 @@
+[
+  {
+    "name": "resident",
+    "peak_gib": 18.914839431643486,
+    "within_target": null,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 1.1002319999970496,
+    "tps_after_first_96": 125.20752489486205,
+    "decode_tokens": 999,
+    "decode_tps": 125.48945915531125,
+    "p50_ms": 7.866,
+    "p95_ms": 8.657,
+    "ttft_s": [
+      0.3785075000487268,
+      0.06012062495574355
+    ],
+    "hit_rate": null,
+    "io_wait_fraction": 0.0,
+    "requested_mib_per_token": 0.0,
+    "disk_mib_per_token": 0.0
+  },
+  {
+    "name": "sync",
+    "peak_gib": 18.891905449330807,
+    "within_target": null,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 1.1292448749300092,
+    "tps_after_first_96": 68.97697763346896,
+    "decode_tokens": 999,
+    "decode_tps": 69.06842447182146,
+    "p50_ms": 14.393,
+    "p95_ms": 15.003,
+    "ttft_s": [
+      0.4253849999513477,
+      0.08770758286118507
+    ],
+    "hit_rate": null,
+    "io_wait_fraction": 0.0,
+    "requested_mib_per_token": 0.0,
+    "disk_mib_per_token": 0.0
+  },
+  {
+    "name": "paged8",
+    "peak_gib": 7.679998733103275,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 0.796596874948591,
+    "tps_after_first_96": 18.892698254697674,
+    "decode_tokens": 999,
+    "decode_tps": 19.715204142023484,
+    "p50_ms": 48.839,
+    "p95_ms": 75.695,
+    "ttft_s": [
+      0.7995596250984818,
+      0.5122803749982268
+    ],
+    "hit_rate": 0.8692286036036037,
+    "io_wait_fraction": 0.2356051009781754,
+    "requested_mib_per_token": 70.61655405405405,
+    "disk_mib_per_token": 70.60554304304304
+  },
+  {
+    "name": "paged12",
+    "peak_gib": 11.638360358774662,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 0.9256000001914799,
+    "tps_after_first_96": 43.556037669027305,
+    "decode_tokens": 999,
+    "decode_tps": 42.62843874814081,
+    "p50_ms": 22.255,
+    "p95_ms": 34.435,
+    "ttft_s": [
+      0.7723194591235369,
+      0.28869983297772706
+    ],
+    "hit_rate": 0.952174049049049,
+    "io_wait_fraction": 0.18944312305506314,
+    "requested_mib_per_token": 25.826013513513512,
+    "disk_mib_per_token": 25.819006506506508
+  },
+  {
+    "name": "paged16",
+    "peak_gib": 15.594204172492027,
+    "within_target": true,
+    "matches": [
+      true,
+      true
+    ],
+    "load_s": 1.009781708009541,
+    "tps_after_first_96": 60.51464375837078,
+    "decode_tokens": 999,
+    "decode_tps": 58.455403847622335,
+    "p50_ms": 16.248,
+    "p95_ms": 22.856,
+    "ttft_s": [
+      0.7729780829977244,
+      0.15015062503516674
+    ],
+    "hit_rate": 0.9797047047047047,
+    "io_wait_fraction": 0.12782479487069442,
+    "requested_mib_per_token": 10.95945945945946,
+    "disk_mib_per_token": 10.956456456456456
+  }
+]

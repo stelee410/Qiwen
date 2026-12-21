@@ -1,0 +1,303 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>栖问 v0.32 · 在线专家预测</title><style>*{box-sizing:border-box}body{margin:0;background:#f6f6f0;color:#123b34;font:15px/1.65 -apple-system,BlinkMacSystemFont,"PingFang SC",sans-serif;font-variant-numeric:tabular-nums}
+main{width:min(1190px,92%);margin:auto}header,footer{display:flex;align-items:center;justify-content:space-between;padding:24px 0;border-bottom:1px solid #bacac3}
+a{color:#116957;text-underline-offset:4px}h1{font-size:clamp(30px,4.5vw,56px);line-height:1.24;letter-spacing:-.035em;margin:12px 0}
+.tag{color:#18755e;font:600 12px ui-monospace,monospace;margin-top:48px}p{color:#4a635d;max-width:85ch}
+section{padding:clamp(16px,3vw,40px);background:#103d36;color:#f6f6ee;border-radius:18px;margin:28px 0}section p,section small{color:#c0d6ce}section p{margin:28px 0 0;font-size:13px}
+.hero{display:grid;grid-template-columns:1fr 1fr;gap:20px;border-bottom:1px solid #437167;padding-bottom:28px;margin-bottom:26px;align-items:center}
+strong{color:#c3ef8c;font:600 clamp(42px,6vw,74px)/1.12 -apple-system,sans-serif;letter-spacing:-.05em}h3{margin:0 0 6px;color:#c3ef8c;font-size:20px}
+.bar{display:grid;grid-template-columns:125px auto 60px 62px;gap:12px;align-items:center;padding:8px 0;text-align:right}.bar span{text-align:left}
+.rail,i{height:11px;background:#305851;border-radius:3px}i{display:block;background:#83b9aa}.top i{background:#c3ef8c}.top b{color:#c3ef8c}
+h2{margin:48px 0 8px;font-size:clamp(20px,2.35vw,27px);letter-spacing:-.025em}.scroll{overflow-x:auto}
+table{background:#fff;width:100%;font-size:13px;border-spacing:0;border:1px solid #dae4df;border-radius:12px;overflow:hidden}
+th,td{text-align:right;padding:12px 9px;white-space:nowrap;border-bottom:1px solid #e3ece6}th:first-child,td:first-child{text-align:left}th{background:#e1ede7}
+tr:hover,details[open]{background:#ecf3e9}details{padding:11px 14px;border-top:1px solid #d2ded5}summary{cursor:pointer;font-weight:500}
+details p,li{font-size:16px;color:#123b34}ul{padding-left:8px;list-style:none}footer{margin:30px 0 18px;justify-content:flex-start;flex-wrap:wrap;gap:12px}
+@media(max-width:650px){.hero{grid-template-columns:1fr}.bar{grid-template-columns:94px auto 42px 45px;gap:6px;font-size:13px}header,footer{font-size:13px}.tag{font-size:10px}}
+
+.rail{position:relative}.rail:after{content:"";position:absolute;left:83.333%;top:-4px;height:19px;border-left:2px solid white}
+.pass,.miss{display:inline-block;font:12px ui-monospace,monospace;padding:6px 4px;border-radius:4px;margin:1px}
+.pass{background:#d2edcf;color:#174626}.miss{background:#ffdfc4;color:#873610}
+td:has(.pass),td:has(.miss){text-align:left}pre{white-space:pre-wrap;overflow-wrap:anywhere;font:14px/1.7 ui-monospace,monospace}
+</style><main><header><b>栖问 / 推理实验室</b><a href="../README.md">v0.32 · 实验记录 ↗</a></header>
+<div class="tag">QWEN3.5-35B-A3B　/　4-BIT　/　MLX GPU</div>
+<h1>在线学习能让专家提前就位吗？</h1><p>首版连续长答未过线。随后提前提交共享专家计算，用另一组全新问题复验。测试机为 128 GiB 的 M5 Max，8 GiB 按推理进程峰值验收。下方分别列出两次实验，所有速度均为解码 token/s。</p>
+<section><div class="hero"><div><small>留出新题 · 两轮合并</small><br><strong>37.51</strong></div>
+<div><small>留出长答 · 两轮合并</small><br><strong>40.28</strong></div></div>
+<h3>留出验证通过 · 10 / 10 次达到 25 token/s</h3>
+<p>最慢整题 29.70，完整 64 步窗口 40 / 40 达标，最慢窗口 26.96。追加在线组含回归共比对 6,886 / 6,886 个相同输出 ID，进程峰值 7.880 GiB。</p></section>
+<h2>追加实验　把共享专家计算提前</h2>
+<p>复用同一套在线预测器，调整 MLX 提交顺序，让共享专家计算有机会与补读重叠。原题冻结与在线组都使用这项优化，新题仅跑在线和常驻参考。原题两轮按在线、冻结、冻结、在线顺序运行。</p>
+<div class="scroll"><table><thead><tr><th>执行方式</th><th>场景</th><th>首轮</th><th>次轮</th><th>合并速度</th><th>最慢窗口</th><th>达标窗口</th><th>P95毫秒</th><th>读取MiB/步</th></tr></thead><tbody><tr><td>原题 · 冻结</td><td>陌生任务</td><td>40.29</td><td>40.90</td><td><b>40.59</b></td><td>38.25</td><td>12/12</td><td>31.6</td><td>66.1</td></tr><tr><td>原题 · 冻结</td><td>连续长答</td><td>38.90</td><td>39.45</td><td><b>39.18</b></td><td>32.84</td><td>28/28</td><td>33.8</td><td>71.9</td></tr><tr><td>原题 · 在线</td><td>陌生任务</td><td>40.91</td><td>39.00</td><td><b>39.93</b></td><td>33.66</td><td>12/12</td><td>32.4</td><td>66.5</td></tr><tr><td>原题 · 在线</td><td>连续长答</td><td>39.04</td><td>37.91</td><td><b>38.47</b></td><td>23.72</td><td>27/28</td><td>35.3</td><td>71.3</td></tr><tr><td>新题 · 在线</td><td>陌生任务</td><td>39.77</td><td>35.50</td><td><b>37.51</b></td><td>26.96</td><td>12/12</td><td>35.8</td><td>69.9</td></tr><tr><td>新题 · 在线</td><td>连续长答</td><td>40.41</td><td>40.15</td><td><b>40.28</b></td><td>35.19</td><td>28/28</td><td>32.2</td><td>63.2</td></tr></tbody></table></div>
+<p>最后保持学习开启，回切到首版提交顺序，<a href="revisit_audit.json">单轮复测</a>原题为 24.07 和 20.72。没有把回切结果并入两轮成绩。在线与冻结的差异才能用来估计学习本身的影响。</p>
+<h2>留出验证　逐题检查持续速度</h2>
+<p>前 3 题最多生成 160 token，后 2 题最多 512 token。每格为独立的连续 64 步，橙色表示低于 25。首字耗时单列。</p>
+<div class="scroll"><table><thead><tr><th>全新任务</th><th>轮</th><th>输出数</th><th>整题速度</th><th>首字秒</th><th>等待毫秒/步</th><th>每64步速度</th></tr></thead><tbody><tr><td>地铁触摸图</td><td>1</td><td>160</td><td>38.88</td><td>0.863</td><td>8.08</td><td><span class="pass">38.37</span><span class="pass">38.91</span></td></tr><tr><td>地铁触摸图</td><td>2</td><td>160</td><td>38.62</td><td>0.853</td><td>8.07</td><td><span class="pass">38.16</span><span class="pass">38.92</span></td></tr><tr><td>潮池观察</td><td>1</td><td>160</td><td>40.50</td><td>0.644</td><td>6.90</td><td><span class="pass">40.99</span><span class="pass">40.61</span></td></tr><tr><td>潮池观察</td><td>2</td><td>160</td><td>40.06</td><td>0.647</td><td>6.89</td><td><span class="pass">41.57</span><span class="pass">41.01</span></td></tr><tr><td>图书修复 SQL</td><td>1</td><td>160</td><td>39.96</td><td>0.629</td><td>6.95</td><td><span class="pass">42.16</span><span class="pass">39.05</span></td></tr><tr><td>图书修复 SQL</td><td>2</td><td>160</td><td>29.70</td><td>0.627</td><td>7.34</td><td><span class="pass">31.46</span><span class="pass">26.96</span></td></tr><tr><td>失重物理课</td><td>1</td><td>512</td><td>41.11</td><td>0.883</td><td>6.18</td><td><span class="pass">40.21</span><span class="pass">43.08</span><span class="pass">39.13</span><span class="pass">40.27</span><span class="pass">41.64</span><span class="pass">40.82</span><span class="pass">42.55</span></td></tr><tr><td>失重物理课</td><td>2</td><td>512</td><td>40.20</td><td>0.887</td><td>6.36</td><td><span class="pass">39.13</span><span class="pass">38.52</span><span class="pass">38.81</span><span class="pass">39.86</span><span class="pass">41.15</span><span class="pass">40.17</span><span class="pass">43.18</span></td></tr><tr><td>流式 CSV 代码</td><td>1</td><td>512</td><td>39.73</td><td>0.775</td><td>7.02</td><td><span class="pass">42.48</span><span class="pass">42.42</span><span class="pass">39.91</span><span class="pass">38.84</span><span class="pass">35.19</span><span class="pass">43.74</span><span class="pass">40.68</span></td></tr><tr><td>流式 CSV 代码</td><td>2</td><td>512</td><td>40.09</td><td>0.789</td><td>7.11</td><td><span class="pass">42.89</span><span class="pass">43.42</span><span class="pass">40.09</span><span class="pass">38.72</span><span class="pass">35.77</span><span class="pass">44.42</span><span class="pass">40.45</span></td></tr></tbody></table></div>
+<p>补充检查每个可能起点，包括末尾不足一格的部分。留出组最慢连续 64 步为 26.51 token/s，原题在线组为 22.71。这些滑动窗口彼此重叠，只用于定位低谷。</p>
+<p>留出第一轮共有 134,691 个预测样本。冻结影子评分和在线 Brier 误差分别为 0.14556 和 0.13683，预取命中 20,314 → 21,049，误读 6,934 → 6,678。</p>
+<details><summary>地铁触摸图 · 160 token</summary><pre>为色盲游客设计可触摸的城市地铁图，核心在于**将视觉信息转化为触觉与听觉信息**，确保所有乘客（无论视力状况如何）都能独立、准确地获取导航信息。以下是针对该项目的详细设计方案，重点聚焦于三种典型换乘站的标记设计、材料选择、制作流程及可用性测试。
+
+---
+
+### 一、三种换乘站的触觉标记设计
+
+为了区分不同类型的换乘站，我们采用**形状编码**（Shape Coding）结合**表面纹理**（Texture Coding）的双重策略，避免依赖颜色。
+
+#### 1. 普通换乘站（单线换乘）
+*   **定义**：两条不同线路交汇，但无需复杂的多层转换。
+*   **形状编码**：**圆形**（Circle）。
+</pre></details><details><summary>潮池观察 · 160 token</summary><pre># Field Guide: Distinguishing Tidal Pools from Isolated Rainwater Pools
+
+## Introduction
+In coastal ecology, the distinction between **tidal pools** (relict ocean basins) and **isolated rainwater pools** (ephemeral depressions) is critical for understanding biodiversity, salinity gradients, and hydrological cycles. While both appear as standing water in depressions, their biological signatures, chemical composition, and physical context differ fundamentally.
+
+This guide outlines a non-invasive methodology to differentiate the two using visual inspection, biological observation, and environmental context. **Note:** No water sampling or physical disturbance of the pool ecosystem is required.
+
+---
+
+## Phase 1: Contextual &amp; Physical Analysis
+
+Before looking at the water itself, observe the pool&#x27;s relationship</pre></details><details><summary>图书修复 SQL · 160 token</summary><pre>这是一个基于 SQLite 设计的**图书修复记录系统**方案。该方案涵盖了数据库结构设计、索引优化、外键约束、样本数据插入，以及利用窗口函数进行复杂数据分析的查询示例。
+
+### 1. 数据库结构设计 (Schema)
+
+我们设计三张核心表：
+1.  **`books`**: 存储图书基本信息。
+2.  **`repair_records`**: 存储具体的修复记录（核心业务表）。
+3.  **`technicians`**: 存储修复技师信息。
+
+#### SQL 建表语句
+
+```sql
+-- 开启外键支持 (SQLite 默认关闭，需显式开启)
+PRAGMA foreign_keys = ON;
+
+-- 1. 创建技师表
+CREATE TABLE technicians (</pre></details><details><summary>失重物理课 · 512 token</summary><pre># 物理课堂：揭秘“失重”的真相——为什么宇航员在太空中会飘起来？
+
+**课程对象**：高中二年级学生
+**课程主题**：万有引力与圆周运动——失重现象的深度解析
+
+同学们好！今天我们要探讨一个在科幻电影和新闻中经常出现的现象：为什么宇航员在绕地球飞行的空间站里，会像羽毛一样飘在空中？很多人直觉地认为，那是因为他们“飞得太远，地球引力不够了”。这个直觉非常普遍，但它在物理上是完全错误的。今天这堂课，我们将通过严谨的推导和计算，揭开“失重”背后的物理真相。
+
+### 一、核心概念：什么是真正的“失重”？
+
+首先，我们要纠正一个巨大的误区：**在轨道上运行的宇航员，并没有摆脱地球的引力。**
+
+事实上，在距离地面 400 公里的国际空间站高度，地球对物体的引力大小大约是地面的 90% 左右。如果引力消失了，空间站就会沿着切线方向飞离地球，而不是绕着地球转圈。
+
+那么，为什么宇航员感觉不到重力呢？答案在于**“自由落体”**。
+
+当空间站绕地球做匀速圆周运动时，地球对它的万有引力完全提供了它做圆周运动所需的向心力。此时，空间站内部的所有物体（包括宇航员），都在以相同的加速度向地心“下落”。因为宇航员和脚下的地板以完全相同的加速度下落，地板对宇航员的支持力为零。
+
+**失重，不是没有重力，而是没有“支持力”。** 就像你在电梯里，如果电梯缆绳断了，电梯和你一起自由下落，你会感觉身体变轻，甚至飘起来，这就是失重。空间站其实就是那个永远在“下落”却永远落不到地面的电梯。
+
+---
+
+### 二、课堂演示：思想实验与直观感受
+
+为了让大家更直观地理解，我们做一个思想实验。
+
+**演示场景**：
+想象你手里拿着一个苹果，站在一个巨大的透明玻璃球体（代表空间站）内部。
+1.  **静止状态**：如果你站在球体底部，苹果会掉在地板上，你感受到脚底的压力。
+2.  **自由下落状态**：现在，假设整个玻璃球体突然失去了支撑，开始向地心自由下落。在球体下落的瞬间，你手中的苹果也会以同样的重力加速度 $g$ 向下加速。
+3.  **结果</pre></details><details><summary>流式 CSV 代码 · 512 token</summary><pre>Here is a complete implementation of an incremental, state-machine-based UTF-8 CSV reader in Python. It handles quoted fields, embedded newlines, escaped quotes, and arbitrary chunk boundaries, all without using the `csv` module.
+
+### Implementation Details
+
+The solution uses a **streaming state machine**. Instead of loading the entire file into memory, it processes data in chunks, maintaining the parser&#x27;s state (current field, current row, quoting status) between calls.
+
+```python
+import unittest
+
+class IncrementalCSVReader:
+    &quot;&quot;&quot;
+    An incremental, state-machine-based UTF-8 CSV reader.
+    
+    Features:
+    - Handles arbitrary chunk boundaries.
+    - Supports quoted fields with embedded newlines.
+    - Supports escaped quotes (doubled quotes).
+    - No external dependencies (no csv module).
+    - Yields complete rows only when they are fully parsed.
+    &quot;&quot;&quot;
+
+    def __init__(self, data_stream, delimiter=&#x27;,&#x27;, quotechar=&#x27;&quot;&#x27;, skipinitialspace=False):
+        &quot;&quot;&quot;
+        Initialize the reader.
+        
+        :param data_stream: An iterable yielding string chunks (bytes or str).
+                            If bytes, they are decoded as UTF-8.
+        :param delimiter: Field delimiter (default &#x27;,&#x27;).
+        :param quotechar: Quote character (default &#x27;&quot;&#x27;).
+        :param skipinitialspace: If True, skip whitespace after delimiter.
+        &quot;&quot;&quot;
+        self.delimiter = delimiter
+        self.quotechar = quotechar
+        self.skipinitialspace = skipinitialspace
+        
+        # State variables
+        self._buffer = &quot;&quot;
+        self._state = &quot;INIT&quot;  # INIT, FIELD, QUOTED_FIELD, ESCAPED_QUOTE
+        self._current_row = []
+        self._current_field = &quot;&quot;
+        self._row_complete = False
+        
+        # Iterator for the data stream
+        self._stream_iter = iter(data_stream)
+        self._eof_reached = False
+
+    def _process_chunk(self, chunk):
+        &quot;&quot;&quot;
+        Internal method to append chunk to buffer and advance state machine.
+        &quot;&quot;&quot;
+        if isinstance(chunk, bytes):
+            chunk = chunk.decode(&#x27;utf-8&#x27;)
+        
+        self._buffer += chunk
+        
+        while True:
+            # If we have a complete row, yield it and reset
+            if self._row_complete:
+                yield self._current_row
+                self._current_row = []
+                self._</pre></details>
+<p><a href="../extra_plan.md">追加协议</a>　<a href="extra.csv">追加 CSV</a>　<a href="extra.json">追加审计</a></p>
+<p style="overflow-wrap:anywhere"><a href="overlap.json">overlap</a>　<a href="pipefixed1.json">pipefixed1</a>　<a href="pipefixed2.json">pipefixed2</a>　<a href="overlap2.json">overlap2</a>　<a href="pipereg.json">pipereg</a>　<a href="freshref.json">freshref</a>　<a href="fresh1.json">fresh1</a>　<a href="fresh2.json">fresh2</a></p>
+<div class="tag">ORIGINAL TRIAL　/　预先登记的第一版</div><h2>首版　沿用原执行顺序</h2>
+<p>两轮共 10 次回答，5 次达到 25 token/s。按预先约定的逐题与分组标准，尚未通过验收。在线版与常驻参考逐个比对，含回归共 3,878 / 3,878 个输出 ID 相同。</p>
+<section><div class="hero"><div><small>陌生任务 · token/s</small><br><strong>25.25</strong></div>
+<div><small>连续长答 · token/s</small><br><strong>23.93</strong></div></div>
+<div class="bar top"><span>陌生任务</span><div class="rail"><i style="width:84.16%"></i></div><b>25.25</b><small>8/12</small></div><div class="bar top"><span>连续长答</span><div class="rail"><i style="width:79.77%"></i></div><b>23.93</b><small>11/28</small></div><p>白线为 25 token/s。右侧为达到目标的完整 64 步窗口数。在线推理及回归峰值 7.885 GiB，机器为 128 GiB 统一内存，8 GiB 按进程峰值验收。</p></section>
+<h2>01　同一批问题，三种调度策略</h2>
+<p>每轮独立进程，第二轮调换策略顺序。解码速度按总步数除以总耗时，排除首字。首字取每题平均，P95 取全部单步延时的第 95 百分位。覆盖率衡量真实缺页中有多少提前发出了正确请求。</p>
+<div class="scroll"><table><thead><tr><th>场景</th><th>调度</th><th>首轮</th><th>次轮</th><th>合并速度</th><th>首字秒</th><th>P95毫秒</th><th>等待毫秒/步</th><th>读取MiB/步</th><th>覆盖率</th></tr></thead><tbody><tr><td>陌生任务</td><td>v0.31</td><td>24.87</td><td>30.86</td><td><b>27.54</b></td><td>0.730</td><td>55.4</td><td>6.90</td><td>66.1</td><td>42.3%</td></tr><tr><td>陌生任务</td><td>v0.32 冻结</td><td>24.49</td><td>29.80</td><td><b>26.89</b></td><td>0.802</td><td>55.9</td><td>7.11</td><td>66.1</td><td>42.3%</td></tr><tr><td>陌生任务</td><td>v0.32 在线</td><td>24.96</td><td>25.54</td><td><b>25.25</b></td><td>0.830</td><td>49.6</td><td>6.99</td><td>66.5</td><td>44.0%</td></tr><tr><td>连续长答</td><td>v0.31</td><td>24.80</td><td>25.94</td><td><b>25.36</b></td><td>0.563</td><td>66.7</td><td>7.95</td><td>71.9</td><td>39.6%</td></tr><tr><td>连续长答</td><td>v0.32 冻结</td><td>22.83</td><td>24.23</td><td><b>23.51</b></td><td>0.586</td><td>62.7</td><td>7.95</td><td>71.9</td><td>39.6%</td></tr><tr><td>连续长答</td><td>v0.32 在线</td><td>23.74</td><td>24.13</td><td><b>23.93</b></td><td>0.630</td><td>57.2</td><td>7.78</td><td>71.3</td><td>41.4%</td></tr></tbody></table></div>
+<h2>02　哪里掉速了？</h2>
+<p>每格沿时间顺序显示连续 64 步的 token/s。橙色低于 25，绿色达到目标。合计 19 / 40 格达标。每题末尾不足一格的步数计入整题速度。</p>
+<div class="scroll"><table><thead><tr><th>在线任务</th><th>轮</th><th>步数</th><th>整题速度</th><th>等待毫秒/步</th><th>读取MiB/步</th><th>每64步速度</th></tr></thead><tbody><tr><td>航海定位</td><td>1</td><td>159</td><td>26.30</td><td>7.37</td><td>68.2</td><td><span class="pass">31.57</span><span class="miss">23.07</span></td></tr><tr><td>航海定位</td><td>2</td><td>159</td><td>25.42</td><td>7.03</td><td>68.2</td><td><span class="pass">25.57</span><span class="pass">25.49</span></td></tr><tr><td>博物馆策展</td><td>1</td><td>159</td><td>24.81</td><td>7.29</td><td>70.8</td><td><span class="pass">27.23</span><span class="miss">22.17</span></td></tr><tr><td>博物馆策展</td><td>2</td><td>159</td><td>25.46</td><td>7.04</td><td>70.8</td><td><span class="miss">24.72</span><span class="pass">25.08</span></td></tr><tr><td>依赖规划器</td><td>1</td><td>159</td><td>23.89</td><td>6.73</td><td>60.6</td><td><span class="pass">25.27</span><span class="miss">23.68</span></td></tr><tr><td>依赖规划器</td><td>2</td><td>159</td><td>25.74</td><td>6.48</td><td>60.6</td><td><span class="pass">26.72</span><span class="pass">25.64</span></td></tr><tr><td>端侧内存长答</td><td>1</td><td>488</td><td>24.02</td><td>6.33</td><td>57.7</td><td><span class="miss">23.36</span><span class="miss">24.28</span><span class="miss">23.91</span><span class="miss">23.28</span><span class="miss">24.57</span><span class="miss">23.90</span><span class="miss">24.39</span></td></tr><tr><td>端侧内存长答</td><td>2</td><td>488</td><td>25.57</td><td>6.18</td><td>57.7</td><td><span class="pass">25.22</span><span class="pass">25.51</span><span class="pass">25.83</span><span class="pass">25.49</span><span class="pass">26.15</span><span class="pass">26.35</span><span class="miss">23.11</span></td></tr><tr><td>LRU 长代码</td><td>1</td><td>511</td><td>23.47</td><td>8.85</td><td>84.4</td><td><span class="pass">25.07</span><span class="pass">25.28</span><span class="miss">23.12</span><span class="miss">24.10</span><span class="miss">23.09</span><span class="miss">23.71</span><span class="miss">21.65</span></td></tr><tr><td>LRU 长代码</td><td>2</td><td>511</td><td>22.90</td><td>9.61</td><td>84.4</td><td><span class="pass">33.84</span><span class="pass">25.47</span><span class="miss">17.84</span><span class="miss">19.22</span><span class="miss">19.48</span><span class="miss">21.42</span><span class="pass">25.05</span></td></tr></tbody></table></div>
+<h2>03　预测器从真实路由里学到了什么？</h2>
+<p>先预测再打分，Brier 均方误差越低越好。两轮学习轨迹相同，以下只计第一轮。箭头从冻结指向在线，净命中按命中减误读计算，未考虑每次等待的长短。</p>
+<div class="scroll"><table><thead><tr><th>任务</th><th>样本</th><th>冻结误差</th><th>在线误差</th><th>预读</th><th>命中</th><th>误读</th><th>净命中</th></tr></thead><tbody><tr><td>航海定位</td><td>14,175</td><td>0.14492</td><td>0.14062</td><td>3,079 → 3,193</td><td>2,475 → 2,548</td><td>604 → 645</td><td>1,871 → 1,903</td></tr><tr><td>博物馆策展</td><td>14,694</td><td>0.14492</td><td>0.13828</td><td>3,185 → 3,472</td><td>2,513 → 2,691</td><td>672 → 781</td><td>1,841 → 1,910</td></tr><tr><td>依赖规划器</td><td>12,767</td><td>0.14709</td><td>0.14084</td><td>2,775 → 2,782</td><td>2,072 → 2,111</td><td>703 → 671</td><td>1,369 → 1,440</td></tr><tr><td>端侧内存长答</td><td>39,619</td><td>0.14078</td><td>0.13155</td><td>7,842 → 8,074</td><td>5,995 → 6,292</td><td>1,847 → 1,782</td><td>4,148 → 4,510</td></tr><tr><td>LRU 长代码</td><td>51,640</td><td>0.15976</td><td>0.14829</td><td>12,215 → 12,353</td><td>8,737 → 9,122</td><td>3,478 → 3,231</td><td>5,259 → 5,891</td></tr><tr><td>整轮</td><td>132,895</td><td>0.14966</td><td>0.14066</td><td>29,096 → 29,874</td><td>21,792 → 22,764</td><td>7,304 → 7,110</td><td>14,488 → 15,654</td></tr></tbody></table></div>
+<p>每轮有 4,974 个候选的预读决定发生改变。错误预读仍占用带宽。预测器只改变加载时机，实际使用的专家由原模型选择。</p>
+<h2>04　资源与回归核验</h2>
+<p>ref 为全常驻质量参考，预算仅约束分页组。读取比为有解码任务中最低的系统磁盘计数与请求字节之比。ARC 子集常驻答对 19 / 20，在线答对 19 / 20。输出一致只验证复现能力。</p>
+<div class="scroll"><table><thead><tr><th>原始数据</th><th>相同ID</th><th>峰值GiB</th><th>最低读取比</th><th>首尾交换量</th><th>核验</th></tr></thead><tbody><tr><td><a href="ref.json">ref</a></td><td>1481 / 1481</td><td>18.919</td><td>—</td><td>无增长</td><td>通过</td></tr><tr><td><a href="old1.json">old1</a></td><td>1481 / 1481</td><td>7.816</td><td>100.0%</td><td>无增长</td><td>通过</td></tr><tr><td><a href="fixed1.json">fixed1</a></td><td>1481 / 1481</td><td>7.817</td><td>100.0%</td><td>无增长</td><td>通过</td></tr><tr><td><a href="live1.json">live1</a></td><td>1481 / 1481</td><td>7.821</td><td>100.0%</td><td>无增长</td><td>通过</td></tr><tr><td><a href="live2.json">live2</a></td><td>1481 / 1481</td><td>7.816</td><td>100.0%</td><td>无增长</td><td>通过</td></tr><tr><td><a href="fixed2.json">fixed2</a></td><td>1481 / 1481</td><td>7.817</td><td>100.0%</td><td>无增长</td><td>通过</td></tr><tr><td><a href="old2.json">old2</a></td><td>1481 / 1481</td><td>7.815</td><td>100.0%</td><td>无增长</td><td>通过</td></tr><tr><td><a href="regression.json">regression</a></td><td>916 / 916</td><td>7.885</td><td>100.0%</td><td>无增长</td><td>通过</td></tr></tbody></table></div>
+<h2>05　查看首轮原始回答</h2><p>保留原始截断位置。陌生题上限 160 token，长答上限 512 token。</p><details><summary>航海定位 · 160 token</summary><pre>在没有卫星定位（GPS）的情况下，帆船定位的核心在于**“交叉定位法”（Running Fix 或 Two-Bearing Fix）**。其基本原理是利用罗盘测量两个已知地标（如灯塔、岬角）的磁方位，结合海图上的位置，在图上画出两条方位线，其交点即为观测时的船位。
+
+为了让你直观理解，我们将通过一个具体的数值例子，推演两次观测过程，并详细分析**误差传播**（即测量误差如何影响最终定位的精度）。
+
+---
+
+### 1. 场景设定与基础数据
+
+假设一艘帆船在海上航行，周围有两个显著的地标：
+*   **地标 A（灯塔）**：位于海图坐标 $(x_A, y_A) = (1</pre></details><details><summary>博物馆策展 · 160 token</summary><pre># Museum Exhibit Proposal: *Chronos Unbound: The Human Quest to Measure the Infinite*
+
+## 1. Curatorial Brief
+
+**Exhibition Title:** Chronos Unbound: The Human Quest to Measure the Infinite
+**Duration:** 18 Months (Permanent Installation)
+**Location:** The Hall of Human Ingenuity, Main Floor
+
+**Mission Statement:**
+*Chronos Unbound* is not merely a display of clocks; it is an exploration of humanity&#x27;s evolving relationship with time. From the ancient observation of celestial cycles to the quantum precision of atomic standards, this exhibition traces the psychological, technological, and philosophical shifts that have defined our existence. We aim to move the visitor from the passive observation of history to an active, visceral understanding of how the measurement of time has shaped</pre></details><details><summary>依赖规划器 · 160 token</summary><pre>下面给出一个完整的 Python 实现示例，包含：
+
+- 带依赖关系的任务图表示
+- 拓扑排序（含环检测）
+- 关键路径计算（最长路径 / 最早完成时间）
+- 并行任务调度（基于拓扑序的并行执行）
+- 完整示例
+- 单元测试
+
+代码结构清晰，便于扩展和测试。
+
+---
+
+## 一、设计思路
+
+1. **任务图表示**  
+   - 使用有向无环图（DAG）表示任务与依赖关系。
+   - 节点：任务 ID（字符串或整数）。
+   - 边：`A -&gt; B` 表示任务 A 必须在任务 B 之前完成。
+
+2. **拓扑排序 + 环</pre></details><details><summary>端侧内存长答 · 489 token</summary><pre>尽管端侧大模型（On-Device LLM）通过量化等技术大幅减少了**激活参数**（即模型权重中实际参与计算的部分），但其**实际内存占用**仍可能很高，主要原因如下：
+
+1. **KV Cache（键值缓存）的线性增长**
+   在生成式任务中，随着对话轮数或生成长度的增加，模型需要缓存每一层注意力机制中计算出的 Key 和 Value 向量（即 KV Cache）。这部分内存占用与序列长度成正比，且通常不随模型参数量减少而显著降低。对于长上下文任务，KV Cache 的显存占用往往远超模型权重本身，成为内存瓶颈。
+
+2. **中间激活值（Intermediate Activations）的开销**
+   即使模型权重被量化（如从 FP16 降至 INT4），在推理过程中，每一层网络产生的中间激活值（如 Transformer 层输出的 Hidden States）通常仍需保留在较高精度（如 FP16 或 BF16）以保证数值稳定性。这些中间张量在深度网络中累积，其总大小可能占据推理内存的 50% 以上，远超量化后的权重占用。
+
+3. **多模型并发与系统冗余**
+   端侧设备通常需要同时运行多个组件（如语音识别、图像理解、系统调度等），大模型往往需要与其他模块共享内存空间。此外，为了应对突发的高负载，系统通常会预留较大的内存缓冲区（Buffer），导致实际可用内存远小于理论计算值。
+
+4. **量化带来的精度补偿与对齐开销**
+   虽然量化减少了权重体积，但为了维持模型效果，端侧推理引擎往往需要加载额外的查找表（Lookup Tables）或进行复杂的反量化操作。同时，为了适配硬件指令集（如 SIMD 或 NPU 指令），内存数据往往需要进行对齐（Alignment）处理，这会导致额外的内存碎片和未使用的填充空间。
+
+5. **操作系统与运行时环境的 overhead**
+   端侧操作系统（如 Android、iOS）及深度学习推理框架（如 ONNX Runtime, MLC LLM）本身包含大量的运行时库、线程栈、日志缓冲及异常处理机制。这些非模型相关的系统开销在资源受限的端侧设备上占比显著，使得“有效内存”与“总占用内存”之间存在较大差距。&lt;|im_end|&gt;</pre></details><details><summary>LRU 长代码 · 512 token</summary><pre>下面是一个使用 Python 实现的固定容量最近最少使用（LRU）缓存，并附带带断言的使用示例。
+
+## 实现思路
+
+- 使用 `dict` 存储键值对，实现 O(1) 访问。
+- 使用 `collections.OrderedDict` 或手动维护双向链表来记录访问顺序。
+- 当容量满时，删除最久未使用的项（通常是字典中第一个插入的键，或双向链表的尾部）。
+- 每次访问（get）或写入（put）都会更新该键为“最近使用”。
+
+下面使用 `collections.OrderedDict` 实现，代码简洁且高效。
+
+```python
+from collections import OrderedDict
+
+class LRUCache:
+    def __init__(self, capacity: int):
+        if capacity &lt;= 0:
+            raise ValueError(&quot;capacity must be positive&quot;)
+        self.capacity = capacity
+        self.cache = OrderedDict()
+
+    def get(self, key):
+        &quot;&quot;&quot;
+        获取 key 对应的值。
+        如果 key 存在，将其移到最近使用位置，并返回 value；
+        如果 key 不存在，返回 -1。
+        &quot;&quot;&quot;
+        if key not in self.cache:
+            return -1
+        # 将访问的 key 移到末尾（最近使用）
+        self.cache.move_to_end(key)
+        return self.cache[key]
+
+    def put(self, key, value):
+        &quot;&quot;&quot;
+        插入或更新 key-value 对。
+        如果 key 已存在，更新 value 并移到最近使用位置；
+        如果 key 不存在且容量已满，则删除最久未使用的项（字典头部）。
+        &quot;&quot;&quot;
+        if key in self.cache:
+            # 更新值并移到末尾
+            self.cache.move_to_end(key)
+            self.cache[key] = value
+            return
+
+        # 如果容量已满，删除最久未使用的项（OrderedDict 的第一个元素）
+        if len(self.cache) &gt;= self.capacity:
+            self.cache.popitem(last=False)
+
+        # 插入新项到末尾
+        self.cache[key] = value
+
+    def size(self):
+        &quot;&quot;&quot;返回当前缓存中的元素个数。&quot;&quot;&quot;
+        return len(self.cache)
+
+    def clear(self):
+        &quot;&quot;&quot;清空缓存。&quot;&quot;&quot;
+        self.cache.clear()
+```
+
+## 带断言的使用示例
+
+```</pre></details>
+<footer><a href="summary.json">审计结果</a><a href="metrics.csv">逐题 CSV</a><a href="../plan.md">验收协议</a><a href="tests.log">测试日志</a></footer></main></html>

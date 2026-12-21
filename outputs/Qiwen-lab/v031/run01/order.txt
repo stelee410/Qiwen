@@ -1,0 +1,11 @@
+resident resident full
+extra_ref resident extra
+old1 v030 perf
+sync1 sync perf
+gpu1 gpu full
+gpu2 gpu perf
+sync2 sync perf
+old2 v030 perf
+legacy gpu legacy
+extra gpu extra
+extra_sync sync extra
