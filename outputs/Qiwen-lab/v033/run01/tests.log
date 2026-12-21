@@ -1,0 +1,66 @@
+C policy and slot conservation passed
+test_barrier (test_policy.Shared.test_barrier) ... ok
+test_transfer (test_policy.Shared.test_transfer) ... ok
+test_bad_io_does_not_train (test_route.Learning.test_bad_io_does_not_train) ... ok
+test_cache_mask_and_ties (test_route.Learning.test_cache_mask_and_ties) ... ok
+test_causal_first_feedback (test_route.Learning.test_causal_first_feedback) ... ok
+test_reject_bad_scores (test_route.Learning.test_reject_bad_scores) ... ok
+test_repeat_and_reversal (test_route.Learning.test_repeat_and_reversal) ... ok
+test_adversarial_predictions (test_route.Paging.test_adversarial_predictions) ... ok
+test_invalid_input (test_route.Paging.test_invalid_input) ... ok
+test_no_pollution (test_route.Paging.test_no_pollution) ... ok
+test_poison_after_short_read (test_route.Paging.test_poison_after_short_read) ... ok
+test_short_demand (test_route.Paging.test_short_demand) ... ok
+test_shutdown_outstanding (test_route.Paging.test_shutdown_outstanding) ... ok
+test_boundaries (test_audit.Scoring.test_boundaries) ... ok
+test_pairing_requires_identical_ids (test_audit.Scoring.test_pairing_requires_identical_ids) ... ok
+test_resource (test_audit.Scoring.test_resource) ... ok
+test_trace (test_audit.Scoring.test_trace) ... ok
+
+----------------------------------------------------------------------
+Ran 17 tests in 0.378s
+
+OK
+test_bad_io_does_not_train (test_adaptive.Learning.test_bad_io_does_not_train) ... ok
+test_cache_mask_and_ties (test_adaptive.Learning.test_cache_mask_and_ties) ... ok
+test_causal_first_feedback (test_adaptive.Learning.test_causal_first_feedback) ... ok
+test_reject_bad_scores (test_adaptive.Learning.test_reject_bad_scores) ... ok
+test_repeat_and_reversal (test_adaptive.Learning.test_repeat_and_reversal) ... ok
+test_adversarial_predictions (test_adaptive.Paging.test_adversarial_predictions) ... ok
+test_invalid_input (test_adaptive.Paging.test_invalid_input) ... ok
+test_no_pollution (test_adaptive.Paging.test_no_pollution) ... ok
+test_poison_after_short_read (test_adaptive.Paging.test_poison_after_short_read) ... ok
+test_short_demand (test_adaptive.Paging.test_short_demand) ... ok
+test_shutdown_outstanding (test_adaptive.Paging.test_shutdown_outstanding) ... ok
+test_block_boundaries (test_audit32.Audit.test_block_boundaries) ... ok
+test_inclusive_guard (test_audit32.Audit.test_inclusive_guard) ... ok
+test_sliding_tail (test_audit32.Audit.test_sliding_tail) ... ok
+test_utility (test_audit32.Audit.test_utility) ... ok
+test_failed_session (test_overlap.Overlap.test_failed_session) ... ok
+test_prefill_no_predictor (test_overlap.Overlap.test_prefill_no_predictor) ... ok
+test_values_and_stats (test_overlap.Overlap.test_values_and_stats) ... ok
+test_adversarial_predictions (test_ahead.Paging.test_adversarial_predictions) ... ok
+test_invalid_input (test_ahead.Paging.test_invalid_input) ... ok
+test_no_pollution (test_ahead.Paging.test_no_pollution) ... ok
+test_poison_after_short_read (test_ahead.Paging.test_poison_after_short_read) ... ok
+test_short_demand (test_ahead.Paging.test_short_demand) ... ok
+test_shutdown_outstanding (test_ahead.Paging.test_shutdown_outstanding) ... ok
+test_guards (test_score.Accounting.test_guards) ... ok
+test_join (test_score.Accounting.test_join) ... ok
+test_plan (test_native.Test.test_plan) ... ok
+test_route (test_native.Test.test_route) ... ok
+test_mlx (test_phase6.Tests.test_mlx) ... ok
+test_pin (test_phase6.Tests.test_pin) ... ok
+
+----------------------------------------------------------------------
+Ran 30 tests in 0.309s
+
+OK
+test_drift (test_report.Comparison.test_drift) ... ok
+test_swap (test_report.Comparison.test_swap) ... ok
+test_threshold (test_report.Comparison.test_threshold) ... ok
+
+----------------------------------------------------------------------
+Ran 3 tests in 0.002s
+
+OK

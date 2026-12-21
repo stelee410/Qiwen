@@ -34,3 +34,4 @@ __pycache__/
 
 outputs/Qiwen-lab/v030bench/run01/staged*.log
 outputs/Qiwen-lab/v031/run01/verification.log
+!outputs/Qiwen-lab/v033/run01/*.sha256

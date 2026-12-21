@@ -1,0 +1,6 @@
+ref resident long
+old1 old long
+live1 reward long
+live2 reward long
+old2 old long
+regression reward regress

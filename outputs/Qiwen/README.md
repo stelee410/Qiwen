@@ -1,5 +1,7 @@
 # 栖问 v0.13 · 本地千问工作台
 
+[栖问 v0.33 · 按实际调度反馈学习](../Qiwen-lab/v033/README.md) · [2,048 与 4,096 token 实测](../Qiwen-lab/v033/run01/index.html)
+
 [栖问 v0.32 · 在线学习专家调度](../Qiwen-lab/v032/README.md) · [陌生任务与长回答实测](../Qiwen-lab/v032/run01/index.html)
 
 [栖问 v0.31 · 专家预测与异步预加载](../Qiwen-lab/v031/README.md) · [性能与回归成绩](../Qiwen-lab/v031/run01/index.html)

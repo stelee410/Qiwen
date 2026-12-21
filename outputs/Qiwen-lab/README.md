@@ -1,5 +1,7 @@
 # 栖问 v0.11 复核与下一轮验证
 
+[栖问 v0.33 · 按实际调度反馈学习](v033/README.md) · [2,048 与 4,096 token 实测](v033/run01/index.html)
+
 [栖问 v0.32 · 在线学习专家调度](v032/README.md) · [陌生任务与长回答实测](v032/run01/index.html)
 
 [栖问 v0.31 · 专家预测与异步预加载](v031/README.md) · [性能与回归成绩](v031/run01/index.html)
